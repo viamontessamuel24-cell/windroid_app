@@ -26,7 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-            - name: NDK y CMake
+      - name: NDK y CMake
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | sudo -E "$SDKM" --licenses > /dev/null || true
