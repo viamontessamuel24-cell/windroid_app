@@ -26,11 +26,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: NDK y CMake
+            - name: NDK y CMake
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | sudo -E "$SDKM" --licenses > /dev/null || true
+          sudo -E "$SDKM" "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
       - name: Parchear rutas com.winlator a com.windroid
         run: |
           sudo apt-get update -y && sudo apt-get install -y zstd
