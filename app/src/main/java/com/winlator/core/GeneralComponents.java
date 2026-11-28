@@ -216,7 +216,7 @@ public abstract class GeneralComponents {
         else {
             File componentDir = getComponentDir(type, context);
             File source = new File(componentDir, type.lowerName()+"-"+identifier+".tzst");
-            boolean success = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, source, destination, onExtractFileListener);
+            boolean success = TarCompressorUtils.extractAndPatch(TarCompressorUtils.Type.ZSTD, source, destination, onExtractFileListener);
             if (!success) {
                 String sourcePath = type.assetFolder()+"/"+type.lowerName()+"-"+defaultVersion+".tzst";
                 TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, context, sourcePath, destination, onExtractFileListener);

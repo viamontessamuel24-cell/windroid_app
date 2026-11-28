@@ -145,7 +145,31 @@ public abstract class TarCompressorUtils {
         }
     }
 
+    public static boolean extractAndPatch(Type type, File source, File destination, OnExtractFileListener onExtractFileListener) {
+        if (source == null || !source.isFile()) return false;
+        try {
+            return extract(type, new BufferedInputStream(new FileInputStream(source), StreamUtils.BUFFER_SIZE), destination, onExtractFileListener, true);
+        }
+        catch (FileNotFoundException e) {
+            return false;
+        }
+    }
+
+    public static boolean extractAndPatch(Type type, Context context, Uri source, File destination) {
+        if (source == null) return false;
+        try {
+            return extract(type, context.getContentResolver().openInputStream(source), destination, null, true);
+        }
+        catch (FileNotFoundException e) {
+            return false;
+        }
+    }
+
     private static boolean extract(Type type, InputStream source, File destination, OnExtractFileListener onExtractFileListener) {
+        return extract(type, source, destination, onExtractFileListener, false);
+    }
+
+    private static boolean extract(Type type, InputStream source, File destination, OnExtractFileListener onExtractFileListener, boolean patchPackagePath) {
         if (source == null) return false;
         try (InputStream inStream = getCompressorInputStream(type, source);
              ArchiveInputStream tar = new TarArchiveInputStream(inStream)) {
@@ -164,12 +188,13 @@ public abstract class TarCompressorUtils {
                 }
                 else {
                     if (entry.isSymbolicLink()) {
-                        FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
+                        FileUtils.symlink(patchPackagePath ? PathPatcher.patchString(entry.getLinkName()) : entry.getLinkName(), file.getAbsolutePath());
                     }
                     else {
                         try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
                             if (!StreamUtils.copy(tar, outStream)) return false;
                         }
+                        if (patchPackagePath) PathPatcher.patchFile(file);
                     }
                 }
 

@@ -84,7 +84,7 @@ public abstract class WineInstaller {
             File destination = new File(RootFS.find(context).getInstalledWineDir(), "/preinstall/wine");
             FileUtils.delete(destination);
             destination.mkdirs();
-            boolean success = TarCompressorUtils.extract(TarCompressorUtils.Type.XZ, context, uri, destination);
+            boolean success = TarCompressorUtils.extractAndPatch(TarCompressorUtils.Type.XZ, context, uri, destination);
             if (!success) FileUtils.delete(destination);
             if (callback != null) callback.call(success ? destination : null);
         });

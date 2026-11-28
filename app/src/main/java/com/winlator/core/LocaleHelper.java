@@ -10,7 +10,7 @@ import androidx.preference.PreferenceManager;
 import java.util.Locale;
 
 public class LocaleHelper {
-    private static final String[] supportedLocales = {"en_US", "pt_BR", "ru_RU"};
+    private static final String[] supportedLocales = {"es_ES", "en_US", "pt_BR", "ru_RU"};
 
     public static int getLocaleIndex(Context context) {
         Configuration configuration = context.getResources().getConfiguration();
@@ -39,7 +39,8 @@ public class LocaleHelper {
 
     public static void setEnvVars(EnvVars envVars) {
         Locale locale = Locale.getDefault();
-        for (String name : supportedLocales) {
+        // es_ES se omite a propósito: el rootfs no incluye ese locale, así que Wine usa en_US.
+        for (String name : new String[]{"en_US", "pt_BR", "ru_RU"}) {
             if (locale.toString().startsWith(name.substring(0, 2))) {
                 envVars.put("LC_ALL", name+".UTF-8");
                 return;
