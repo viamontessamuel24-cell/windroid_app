@@ -67,6 +67,13 @@ public abstract class ProcessHelper {
         return exec(command, envVars, workingDir, null);
     }
 
+    private static void setThreadPriority(int priority) {
+        try {
+            android.os.Process.setThreadPriority(priority);
+        }
+        catch (Exception e) {}
+    }
+
     public static int exec(String command, EnvVars envVars, File workingDir, Callback<Integer> terminationCallback) {
         int pid = -1;
         try {
@@ -76,7 +83,15 @@ public abstract class ProcessHelper {
             Map<String, String> environment = processBuilder.environment();
             for (String name : envVars) environment.put(name, envVars.get(name));
 
-            java.lang.Process process = processBuilder.start();
+            int previousPriority = android.os.Process.getThreadPriority(android.os.Process.myTid());
+            setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
+            java.lang.Process process;
+            try {
+                process = processBuilder.start();
+            }
+            finally {
+                setThreadPriority(previousPriority);
+            }
             Field pidField = process.getClass().getDeclaredField("pid");
             pidField.setAccessible(true);
             pid = pidField.getInt(process);

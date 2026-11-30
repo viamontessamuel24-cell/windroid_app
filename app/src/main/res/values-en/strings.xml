@@ -301,4 +301,13 @@
     <string name="save_mem_on_run_from_steam">Save memory on run from Steam</string>
     <string name="present_mode">Present Mode</string>
     <string name="based_on_winlator"><![CDATA[Based on <a href="https://www.winlator.org">Winlator</a>]]></string>
+    <string name="windows_on_android">Windows on your Android</string>
+    <string name="create_container_title">Create container</string>
+    <string name="create_container_sub">Set up a new Windows environment in seconds</string>
+    <string name="device">Device</string>
+    <string name="device_ram">RAM: %1$s free of %2$s</string>
+    <string name="device_cpu">CPU cores: %1$d</string>
+    <string name="add_to_home_screen">Add to home screen</string>
+    <string name="pin_not_supported">Your launcher does not support pinned shortcuts</string>
+    <string name="all_files_access_message">To read the SD card and USB drives, allow Windroid to access all files on the next screen.</string>
 </resources>

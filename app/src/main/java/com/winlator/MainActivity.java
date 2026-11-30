@@ -24,6 +24,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.PreferenceManager;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
 import com.winlator.contentdialog.AboutDialog;
 import com.winlator.core.AppUtils;
@@ -40,6 +41,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     public static final byte EDIT_INPUT_CONTROLS_REQUEST_CODE = 3;
     public static final byte OPEN_DIRECTORY_REQUEST_CODE = 4;
     private DrawerLayout drawerLayout;
+    private BottomNavigationView bottomNav;
     public final PreloaderDialog preloaderDialog = new PreloaderDialog(this);
     private boolean editInputControls = false;
     private int selectedProfileId;
@@ -56,6 +58,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         drawerLayout = findViewById(R.id.DrawerLayout);
         NavigationView navigationView = findViewById(R.id.NavigationView);
         navigationView.setNavigationItemSelectedListener(this);
+        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+        bottomNav = findViewById(R.id.BottomNav);
+        bottomNav.setOnNavigationItemSelectedListener(this::onNavigationItemSelected);
 
         setSupportActionBar(findViewById(R.id.Toolbar));
         ActionBar actionBar = getSupportActionBar();
@@ -68,18 +73,21 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (editInputControls) {
             selectedProfileId = intent.getIntExtra("selected_profile_id", 0);
             actionBar.setHomeAsUpIndicator(R.drawable.icon_action_bar_back);
+            bottomNav.setVisibility(android.view.View.GONE);
             onNavigationItemSelected(navigationView.getMenu().findItem(R.id.menu_item_input_controls));
             navigationView.setCheckedItem(R.id.menu_item_input_controls);
         }
         else {
-            boolean showShortcutsFirst = preferences.getBoolean("show_shortcuts_first", false);
             int selectedMenuItemId = intent.getIntExtra("selected_menu_item_id", 0);
-            int menuItemId = selectedMenuItemId > 0 ? selectedMenuItemId : (showShortcutsFirst ? R.id.menu_item_shortcuts : R.id.menu_item_containers);
+            int menuItemId = selectedMenuItemId > 0 ? selectedMenuItemId : R.id.menu_item_dashboard;
+            if (bottomNav.getMenu().findItem(menuItemId) == null) menuItemId = R.id.menu_item_dashboard;
 
-            actionBar.setHomeAsUpIndicator(R.drawable.icon_action_bar_menu);
-            onNavigationItemSelected(navigationView.getMenu().findItem(menuItemId));
-            navigationView.setCheckedItem(menuItemId);
-            if (!requestAppPermissions()) RootFSInstaller.installIfNeeded(this);
+            actionBar.setDisplayHomeAsUpEnabled(false);
+            bottomNav.setSelectedItemId(menuItemId);
+            if (!requestAppPermissions()) {
+                RootFSInstaller.installIfNeeded(this);
+                if (com.winlator.xenvironment.RootFS.find(this).isValid()) askAllFilesAccessIfNeeded();
+            }
 
             int containerId = intent.getIntExtra("container_id", 0);
             String startPath = intent.getStringExtra("start_path");
@@ -137,7 +145,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             }
         }
 
-        showFragment(new ContainersFragment());
+        if (currentFragment instanceof HomeFragment) finish();
+        else if (bottomNav.getVisibility() == android.view.View.VISIBLE) bottomNav.setSelectedItemId(R.id.menu_item_dashboard);
+        else showFragment(new ContainersFragment());
     }
 
     public void setOpenFileCallback(Callback<Uri> openFileCallback) {
@@ -186,6 +196,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
 
         switch (item.getItemId()) {
+            case R.id.menu_item_dashboard:
+                showFragment(new HomeFragment());
+                break;
             case R.id.menu_item_shortcuts:
                 preferences.edit().putBoolean("show_shortcuts_first", true).apply();
                 showFragment(new ShortcutsFragment());
@@ -205,6 +218,21 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 break;
         }
         return true;
+    }
+
+    private void askAllFilesAccessIfNeeded() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R || android.os.Environment.isExternalStorageManager()) return;
+        if (preferences.getBoolean("asked_all_files_access", false)) return;
+        preferences.edit().putBoolean("asked_all_files_access", true).apply();
+
+        com.winlator.contentdialog.ContentDialog.confirm(this, R.string.all_files_access_message, () -> {
+            Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:"+getPackageName()));
+            startActivity(intent);
+        });
+    }
+
+    public void selectTab(int menuItemId) {
+        bottomNav.setSelectedItemId(menuItemId);
     }
 
     public void showFragment(Fragment fragment) {

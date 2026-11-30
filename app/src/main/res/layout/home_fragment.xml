@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textSize="30sp" android:textStyle="bold" android:textColor="?attr/colorPrimaryText" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+            android:text="@string/windows_on_android" android:textSize="15sp" android:textColor="?attr/colorSecondaryText" />
+
+        <LinearLayout android:id="@+id/CardCreate" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp" android:clickable="true" android:focusable="true"
+            android:background="@drawable/windroid_card_accent" android:foreground="?attr/selectableItemBackground">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/create_container_title" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFFFF" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/create_container_sub" android:textSize="14sp" android:textColor="#FFE9DDFF" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/CardContainers" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:clickable="true" android:focusable="true"
+            android:background="?attr/panelBackground" android:foreground="?attr/selectableItemBackground">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_container" android:tint="?attr/colorAccent" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="@string/containers" android:textSize="16sp" android:textStyle="bold" android:textColor="?attr/colorPrimaryText" />
+            <TextView android:id="@+id/TVContainersCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textSize="22sp" android:textStyle="bold" android:textColor="?attr/colorAccent" />
+        </LinearLayout>
+            <Space android:layout_width="12dp" android:layout_height="match_parent" />
+        <LinearLayout android:id="@+id/CardShortcuts" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:clickable="true" android:focusable="true"
+            android:background="?attr/panelBackground" android:foreground="?attr/selectableItemBackground">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_shortcut" android:tint="?attr/colorAccent" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="@string/shortcuts" android:textSize="16sp" android:textStyle="bold" android:textColor="?attr/colorPrimaryText" />
+        </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/CardControls" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:clickable="true" android:focusable="true"
+            android:background="?attr/panelBackground" android:foreground="?attr/selectableItemBackground">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_input_controls" android:tint="?attr/colorAccent" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="@string/input_controls" android:textSize="16sp" android:textStyle="bold" android:textColor="?attr/colorPrimaryText" />
+        </LinearLayout>
+            <Space android:layout_width="12dp" android:layout_height="match_parent" />
+        <LinearLayout android:id="@+id/CardSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:clickable="true" android:focusable="true"
+            android:background="?attr/panelBackground" android:foreground="?attr/selectableItemBackground">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_settings" android:tint="?attr/colorAccent" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="@string/settings" android:textSize="16sp" android:textStyle="bold" android:textColor="?attr/colorPrimaryText" />
+        </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:orientation="vertical" android:background="?attr/panelBackground">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/device" android:textSize="16sp" android:textStyle="bold" android:textColor="?attr/colorPrimaryText" />
+            <TextView android:id="@+id/TVDeviceRam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:textSize="14sp" android:textColor="?attr/colorSecondaryText" />
+            <TextView android:id="@+id/TVDeviceCpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                android:textSize="14sp" android:textColor="?attr/colorSecondaryText" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/TVAbout" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="16dp" android:gravity="center" android:text="@string/about" android:textSize="14sp"
+            android:textColor="?attr/colorAccent" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+</ScrollView>

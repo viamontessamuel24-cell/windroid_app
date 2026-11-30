@@ -11,6 +11,9 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
@@ -186,7 +189,8 @@ public class ShortcutsFragment extends BaseFileManagerFragment<Shortcut> {
 
             Menu menu = listItemMenu.getMenu();
             menu.findItem(R.id.menu_item_rename).setVisible(false);
-            menu.findItem(R.id.menu_item_add_favorite).setVisible(false);
+            menu.findItem(R.id.menu_item_add_favorite).setTitle(R.string.add_to_home_screen);
+            menu.findItem(R.id.menu_item_add_favorite).setVisible(!shortcut.file.isDirectory());
             menu.findItem(R.id.menu_item_info).setVisible(false);
 
             listItemMenu.setOnMenuItemClickListener((menuItem) -> {
@@ -200,6 +204,9 @@ public class ShortcutsFragment extends BaseFileManagerFragment<Shortcut> {
                     case R.id.menu_item_cut:
                         instantiateClipboard(shortcut, itemId == R.id.menu_item_cut);
                         break;
+                    case R.id.menu_item_add_favorite:
+                        pinShortcut(context, shortcut);
+                        break;
                     case R.id.menu_item_remove:
                         clearClipboard();
                         ContentDialog.confirm(context, R.string.do_you_want_to_remove_this_file, () -> {
@@ -211,6 +218,27 @@ public class ShortcutsFragment extends BaseFileManagerFragment<Shortcut> {
                 return true;
             });
             listItemMenu.show();
+        }
+
+        private void pinShortcut(Context context, Shortcut shortcut) {
+            ShortcutManager manager = context.getSystemService(ShortcutManager.class);
+            if (manager == null || !manager.isRequestPinShortcutSupported()) {
+                com.winlator.core.AppUtils.showToast(context, R.string.pin_not_supported);
+                return;
+            }
+
+            Intent intent = new Intent(context, XServerDisplayActivity.class);
+            intent.setAction(Intent.ACTION_VIEW);
+            intent.putExtra("container_id", shortcut.container.id);
+            intent.putExtra("shortcut_path", shortcut.file.getPath());
+
+            Icon icon = shortcut.icon != null ? Icon.createWithBitmap(shortcut.icon) : Icon.createWithResource(context, R.mipmap.ic_launcher);
+            ShortcutInfo info = (new ShortcutInfo.Builder(context, "windroid_"+shortcut.container.id+"_"+shortcut.file.getName()))
+                .setShortLabel(shortcut.name)
+                .setIcon(icon)
+                .setIntent(intent)
+                .build();
+            manager.requestPinShortcut(info, null);
         }
 
         private void runFromShortcut(Shortcut shortcut) {

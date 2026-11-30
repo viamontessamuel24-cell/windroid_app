@@ -70,6 +70,9 @@ public abstract class RootFSInstaller {
             if (success) {
                 rootFS.createRFSVersionFile(LATEST_VERSION);
                 resetContainerRFSVersions(activity);
+                activity.runOnUiThread(() -> {
+                    if (new ContainerManager(activity).getContainers().isEmpty()) activity.showFragment(new com.winlator.ContainerDetailFragment());
+                });
             }
             else AppUtils.showToast(activity, R.string.unable_to_install_system_files);
 

@@ -360,4 +360,13 @@
     <string name="save_mem_on_run_from_steam">Ahorrar memoria al ejecutar desde Steam</string>
     <string name="present_mode">Modo de presentación</string>
     <string name="based_on_winlator"><![CDATA[Basado en <a href="https://www.winlator.org">Winlator</a>]]></string>
+    <string name="windows_on_android">Windows en tu Android</string>
+    <string name="create_container_title">Crear contenedor</string>
+    <string name="create_container_sub">Prepara un entorno de Windows nuevo en segundos</string>
+    <string name="device">Dispositivo</string>
+    <string name="device_ram">RAM: %1$s libres de %2$s</string>
+    <string name="device_cpu">Núcleos de CPU: %1$d</string>
+    <string name="add_to_home_screen">Añadir a la pantalla de inicio</string>
+    <string name="pin_not_supported">Tu launcher no permite crear accesos directos</string>
+    <string name="all_files_access_message">Para leer la tarjeta SD y las memorias USB, permite a Windroid el acceso a todos los archivos en la siguiente pantalla.</string>
 </resources>

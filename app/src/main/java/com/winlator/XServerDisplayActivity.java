@@ -72,6 +72,7 @@ import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
 import com.winlator.widget.MagnifierView;
 import com.winlator.widget.TouchpadView;
+import com.winlator.widget.WindroidTaskbar;
 import com.winlator.widget.XServerView;
 import com.winlator.winhandler.TaskManagerDialog;
 import com.winlator.winhandler.WinHandler;
@@ -590,6 +591,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         xServer.setRenderer(renderer);
         rootView.addView(xServerView);
+        try {
+            android.os.PowerManager powerManager = (android.os.PowerManager)getSystemService(POWER_SERVICE);
+            if (powerManager.isSustainedPerformanceModeSupported()) getWindow().setSustainedPerformanceMode(true);
+        }
+        catch (Exception e) {}
+        ((WindroidTaskbar)findViewById(R.id.Taskbar)).attach(this, shortcut == null && !getIntent().hasExtra("exec_path"));
 
         globalCursorSpeed = preferences.getFloat("cursor_speed", 1.0f);
         capturePointerOnExternalMouse = preferences.getBoolean("capture_pointer_on_external_mouse", true);
@@ -992,6 +999,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             overrideEnvVars.remove("EXTRA_EXEC_ARGS");
         }
         return "C:\\windows\\winhandler.exe "+cmdArgs;
+    }
+
+    public void openMenuDrawer() {
+        if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
+        else drawerLayout.closeDrawers();
     }
 
     public XServer getXServer() {

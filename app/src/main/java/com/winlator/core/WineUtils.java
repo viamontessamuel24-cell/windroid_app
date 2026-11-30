@@ -50,6 +50,24 @@ public abstract class WineUtils {
             }
             FileUtils.symlink(path, dosdevicesPath+"/"+drive.letter.toLowerCase(Locale.ENGLISH)+":");
         }
+
+        // Windroid: la tarjeta SD y las memorias USB conectadas se montan solas como unidades libres (F:, G:...)
+        StringBuilder usedLetters = new StringBuilder("czx");
+        for (Drive drive : container.drivesIterator()) usedLetters.append(drive.letter.toLowerCase(Locale.ENGLISH));
+
+        File[] volumes = (new File("/storage")).listFiles();
+        if (volumes != null) {
+            char letter = 'f';
+            for (File volume : volumes) {
+                String volumeName = volume.getName();
+                if (volumeName.equals("emulated") || volumeName.equals("self") || !volume.isDirectory() || !volume.canRead()) continue;
+                while (letter <= 'y' && usedLetters.indexOf(String.valueOf(letter)) >= 0) letter++;
+                if (letter > 'y') break;
+
+                FileUtils.symlink(volume.getAbsolutePath(), dosdevicesPath+"/"+letter+":");
+                usedLetters.append(letter);
+            }
+        }
     }
 
     public static void setSystemFont(WineRegistryEditor userRegistry, String faceName) {
