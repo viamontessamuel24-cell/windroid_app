@@ -72,6 +72,7 @@ import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
 import com.winlator.widget.MagnifierView;
 import com.winlator.widget.TouchpadView;
+import com.winlator.widget.WindroidStartMenu;
 import com.winlator.widget.WindroidTaskbar;
 import com.winlator.widget.XServerView;
 import com.winlator.winhandler.TaskManagerDialog;
@@ -110,6 +111,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private XEnvironment environment;
     private DrawerLayout drawerLayout;
     private Container container;
+    private long containerConfigStamp = 0;
+    private boolean autoConfigActive = false;
+    private boolean userExiting = false;
+    private long sessionStart = 0;
     private XServer xServer;
     private InputControlsManager inputControlsManager;
     private RootFS rootFS;
@@ -195,6 +200,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
             String shortcutPath = getIntent().getStringExtra("shortcut_path");
             if (shortcutPath != null && !shortcutPath.isEmpty()) shortcut = new Shortcut(container, new File(shortcutPath));
+            autoConfigActive = shortcut != null && com.winlator.container.AutoConfig.prepare(this, container, shortcut);
 
             String graphicsDriver = container.getGraphicsDriver();
             audioDriver = container.getAudioDriver();
@@ -317,6 +323,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     @Override
     public void onResume() {
         super.onResume();
+        if (containerConfigStamp != 0 && container != null) {
+            long stamp = container.getConfigFile().lastModified();
+            if (stamp != containerConfigStamp) {
+                containerConfigStamp = stamp;
+                com.winlator.contentdialog.ContentDialog.confirm(this, R.string.restart_session_message, () -> finish());
+            }
+        }
         if (environment != null) {
             xServerView.onResume();
             environment.onResume();
@@ -351,10 +364,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     @Override
     public void onBackPressed() {
         if (environment != null) {
-            if (!drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                drawerLayout.openDrawer(GravityCompat.START);
-            }
-            else drawerLayout.closeDrawers();
+            WindroidStartMenu startMenu = findViewById(R.id.StartMenu);
+            WindroidTaskbar taskbar = findViewById(R.id.Taskbar);
+            if (startMenu.isOpen()) startMenu.close();
+            else if (taskbar.isBarHidden()) taskbar.showTemporarily();
+            else toggleStartMenu();
         }
     }
 
@@ -428,7 +442,20 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         return preferences;
     }
 
+    private void retryGame() {
+        userExiting = true;
+        winHandler.stop();
+        if (environment != null) environment.stopEnvironmentComponents();
+        ForegroundService.stopSession(this);
+
+        Intent restart = Intent.makeRestartActivityTask(new android.content.ComponentName(this, XServerDisplayActivity.class));
+        restart.putExtras(getIntent());
+        startActivity(restart);
+        Runtime.getRuntime().exit(0);
+    }
+
     private void exit() {
+        userExiting = true;
         winHandler.stop();
         if (environment != null) environment.stopEnvironmentComponents();
 
@@ -557,7 +584,16 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         }
 
         guestProgramLauncherComponent.setEnvVars(envVars);
-        guestProgramLauncherComponent.setTerminationCallback((status) -> exit());
+        sessionStart = android.os.SystemClock.elapsedRealtime();
+        guestProgramLauncherComponent.setTerminationCallback((status) -> {
+            if (autoConfigActive && !userExiting && com.winlator.container.AutoConfig.onGameExited(this, shortcut, android.os.SystemClock.elapsedRealtime() - sessionStart)) retryGame();
+            else exit();
+        });
+        if (autoConfigActive) {
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                if (!isFinishing() && !userExiting) com.winlator.container.AutoConfig.markSuccess(this, shortcut);
+            }, com.winlator.container.AutoConfig.SUCCESS_MS);
+        }
         environment.addComponent(guestProgramLauncherComponent);
 
         if (isGenerateWineprefix()) {
@@ -596,7 +632,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             if (powerManager.isSustainedPerformanceModeSupported()) getWindow().setSustainedPerformanceMode(true);
         }
         catch (Exception e) {}
-        ((WindroidTaskbar)findViewById(R.id.Taskbar)).attach(this, shortcut == null && !getIntent().hasExtra("exec_path"));
+        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+        ((WindroidStartMenu)findViewById(R.id.StartMenu)).attach(this);
+        ((WindroidTaskbar)findViewById(R.id.Taskbar)).attach(this, shortcut != null || getIntent().hasExtra("exec_path"));
+        containerConfigStamp = container.getConfigFile().lastModified();
 
         globalCursorSpeed = preferences.getFloat("cursor_speed", 1.0f);
         capturePointerOnExternalMouse = preferences.getBoolean("capture_pointer_on_external_mouse", true);
@@ -999,6 +1038,42 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             overrideEnvVars.remove("EXTRA_EXEC_ARGS");
         }
         return "C:\\windows\\winhandler.exe "+cmdArgs;
+    }
+
+    public void toggleStartMenu() {
+        ((WindroidStartMenu)findViewById(R.id.StartMenu)).toggle();
+        ((WindroidTaskbar)findViewById(R.id.Taskbar)).showTemporarily();
+    }
+
+    public boolean isStartMenuOpen() {
+        return ((WindroidStartMenu)findViewById(R.id.StartMenu)).isOpen();
+    }
+
+    public android.view.Menu getStartMenuItems() {
+        return ((com.google.android.material.navigation.NavigationView)findViewById(R.id.NavigationView)).getMenu();
+    }
+
+    public String getContainerName() {
+        return container.getName();
+    }
+
+    public void openContainerSettings() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("edit_container_id", container.id);
+        startActivity(intent);
+    }
+
+    public void setContentBottomInset(int px) {
+        View view = findViewById(R.id.FLXServerDisplay);
+        android.view.ViewGroup.MarginLayoutParams params = (android.view.ViewGroup.MarginLayoutParams)view.getLayoutParams();
+        if (params.bottomMargin != px) {
+            params.bottomMargin = px;
+            view.setLayoutParams(params);
+        }
+    }
+
+    public int getContentHeight() {
+        return drawerLayout.getHeight();
     }
 
     public void openMenuDrawer() {

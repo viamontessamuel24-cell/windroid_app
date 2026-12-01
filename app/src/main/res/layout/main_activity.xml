@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:background="?attr/colorSecondarySurface"
             app:elevation="0dp"
-            app:labelVisibilityMode="labeled"
+            app:labelVisibilityMode="selected"
             app:itemIconTint="@color/windroid_nav_item"
             app:itemTextColor="@color/windroid_nav_item"
             app:menu="@menu/windroid_bottom_menu" />

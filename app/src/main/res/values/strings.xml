@@ -365,8 +365,18 @@
     <string name="create_container_sub">Prepara un entorno de Windows nuevo en segundos</string>
     <string name="device">Dispositivo</string>
     <string name="device_ram">RAM: %1$s libres de %2$s</string>
-    <string name="device_cpu">Núcleos de CPU: %1$d</string>
+    <string name="device_cpu">Procesador: %1$s · %2$d núcleos</string>
     <string name="add_to_home_screen">Añadir a la pantalla de inicio</string>
     <string name="pin_not_supported">Tu launcher no permite crear accesos directos</string>
     <string name="all_files_access_message">Para leer la tarjeta SD y las memorias USB, permite a Windroid el acceso a todos los archivos en la siguiente pantalla.</string>
+    <string name="start_pinned">Anclado</string>
+    <string name="restart_session_message">Para aplicar los cambios hay que reiniciar la sesión. ¿Salir ahora?</string>
+    <string name="autoconfig_retry">Autoconfiguración: probando otra combinación (%1$d/%2$d)…</string>
+    <string name="autoconfig_ok">Configuración óptima guardada para este juego</string>
+    <string name="start_tools">Herramientas</string>
+    <string name="tool_cmd">Símbolo del sistema</string>
+    <string name="tool_regedit">Editor del registro</string>
+    <string name="tool_winecfg">Config. de Wine</string>
+    <string name="tool_control">Panel de control</string>
+    <string name="tool_files">Archivos</string>
 </resources>

@@ -83,7 +83,12 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             if (bottomNav.getMenu().findItem(menuItemId) == null) menuItemId = R.id.menu_item_dashboard;
 
             actionBar.setDisplayHomeAsUpEnabled(false);
-            bottomNav.setSelectedItemId(menuItemId);
+            int editContainerId = intent.getIntExtra("edit_container_id", 0);
+            if (editContainerId > 0) {
+                bottomNav.setVisibility(android.view.View.GONE);
+                showFragment(new ContainerDetailFragment(editContainerId));
+            }
+            else bottomNav.setSelectedItemId(menuItemId);
             if (!requestAppPermissions()) {
                 RootFSInstaller.installIfNeeded(this);
                 if (com.winlator.xenvironment.RootFS.find(this).isValid()) askAllFilesAccessIfNeeded();
@@ -135,6 +140,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     @Override
     public void onBackPressed() {
+        if (getIntent().hasExtra("edit_container_id")) {
+            finish();
+            return;
+        }
         if (currentFragment != null && currentFragment.isVisible()) {
             if (currentFragment instanceof BaseFileManagerFragment) {
                 BaseFileManagerFragment fileManagerFragment = (BaseFileManagerFragment)currentFragment;
@@ -236,6 +245,14 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
 
     public void showFragment(Fragment fragment) {
+        if (getIntent().hasExtra("edit_container_id") && fragment instanceof ContainersFragment) {
+            finish();
+            return;
+        }
+        if (getSupportActionBar() != null) {
+            if (fragment instanceof HomeFragment) getSupportActionBar().hide();
+            else getSupportActionBar().show();
+        }
         FragmentManager fragmentManager = getSupportFragmentManager();
         fragmentManager.beginTransaction()
             .replace(R.id.FLFragmentContainer, fragment)

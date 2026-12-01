@@ -306,8 +306,18 @@
     <string name="create_container_sub">Set up a new Windows environment in seconds</string>
     <string name="device">Device</string>
     <string name="device_ram">RAM: %1$s free of %2$s</string>
-    <string name="device_cpu">CPU cores: %1$d</string>
+    <string name="device_cpu">Processor: %1$s · %2$d cores</string>
     <string name="add_to_home_screen">Add to home screen</string>
     <string name="pin_not_supported">Your launcher does not support pinned shortcuts</string>
     <string name="all_files_access_message">To read the SD card and USB drives, allow Windroid to access all files on the next screen.</string>
+    <string name="start_pinned">Pinned</string>
+    <string name="restart_session_message">Changes need a session restart to apply. Exit now?</string>
+    <string name="autoconfig_retry">Auto-config: trying another combination (%1$d/%2$d)…</string>
+    <string name="autoconfig_ok">Best configuration saved for this game</string>
+    <string name="start_tools">Tools</string>
+    <string name="tool_cmd">Command prompt</string>
+    <string name="tool_regedit">Registry editor</string>
+    <string name="tool_winecfg">Wine config</string>
+    <string name="tool_control">Control panel</string>
+    <string name="tool_files">Files</string>
 </resources>
