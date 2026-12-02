@@ -396,4 +396,5 @@
     <string name="tool_music">Música</string>
     <string name="tool_redist">Instalar VC++</string>
     <string name="no_redists">Descarga primero los redistribuibles en Drivers</string>
+    <string name="tool_track">Cambiar pista</string>
 </resources>

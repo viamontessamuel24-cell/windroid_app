@@ -50,7 +50,9 @@ public class HomeFragment extends Fragment {
         String chipName = getProcessorName();
         ((TextView)view.findViewById(R.id.TVDeviceCpu)).setText(chipName+" · "+Runtime.getRuntime().availableProcessors()+" núcleos");
         ((android.widget.ImageView)view.findViewById(R.id.IVChipLogo)).setImageResource(getChipLogo(chipName));
-        UiMode.animateIn(view, R.id.CardCreate, R.id.CardDrivers, R.id.CardAppearance, R.id.CardContainers, R.id.CardShortcuts, R.id.CardControls, R.id.CardSettings);
+        int[] tiles = {R.id.CardCreate, R.id.CardDrivers, R.id.CardAppearance, R.id.CardContainers, R.id.CardShortcuts, R.id.CardControls, R.id.CardSettings};
+        if (UiMode.get(activity) == UiMode.ECO) UiMode.applyEco(view, tiles);
+        UiMode.decorate(view, tiles);
         return view;
     }
 

@@ -148,6 +148,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         AppUtils.setActivityTheme(this);
         UiMode.applyTheme(this);
         super.onCreate(savedInstanceState);
+        boostDisplay();
         AppUtils.hideSystemUI(this);
         AppUtils.keepScreenOn(this);
         setContentView(R.layout.xserver_display_activity);
@@ -1077,6 +1078,29 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     public int getContentHeight() {
         return drawerLayout.getHeight();
+    }
+
+    /** Pantalla siempre encendida y el mayor refresco que soporte el dispositivo (120 Hz en muchos teléfonos). */
+    private void boostDisplay() {
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        try {
+            android.view.Display display = getWindowManager().getDefaultDisplay();
+            android.view.Display.Mode best = null;
+            for (android.view.Display.Mode mode : display.getSupportedModes()) {
+                if (best == null || mode.getRefreshRate() > best.getRefreshRate()) best = mode;
+            }
+            if (best != null) {
+                android.view.WindowManager.LayoutParams params = getWindow().getAttributes();
+                params.preferredDisplayModeId = best.getModeId();
+                getWindow().setAttributes(params);
+            }
+        }
+        catch (Exception e) {}
+    }
+
+    public void nextMusicTrack() {
+        MusicPlayer.nextTrack(this);
+        startMusicWithWave();
     }
 
     public void startMusicWithWave() {

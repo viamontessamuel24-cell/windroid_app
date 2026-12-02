@@ -6,19 +6,25 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
-/** Música de fondo: arranca en el segundo 15, fade in al empezar y fade out al apagar. */
+/** Música de fondo: 3 pistas, arranca en el segundo 15, fade in/out y crossfade al cambiar de pista. */
 public abstract class MusicPlayer {
     private static final int START_MS = 15000, FADE_MS = 2500;
+    private static final int[] TRACKS = {R.raw.windroid_trap, R.raw.windroid_pulse, R.raw.windroid_piano};
     private static MediaPlayer player;
+    private static int track = 0;
     private static final Handler handler = new Handler(Looper.getMainLooper());
 
     public static boolean isPlaying() {
         return player != null && player.isPlaying();
     }
 
+    public static int getTrack() {
+        return track;
+    }
+
     public static void start(Context context) {
         if (player != null || !UiMode.animationsEnabled(context)) return;
-        player = MediaPlayer.create(context.getApplicationContext(), R.raw.windroid_trap);
+        player = MediaPlayer.create(context.getApplicationContext(), TRACKS[track]);
         if (player == null) return;
         player.setLooping(true);
         player.setVolume(0f, 0f);
@@ -35,6 +41,16 @@ public abstract class MusicPlayer {
             try { old.stop(); } catch (Exception e) {}
             old.release();
         });
+    }
+
+    /** Cambia a la siguiente pista con crossfade si ya estaba sonando. */
+    public static void nextTrack(Context context) {
+        boolean wasPlaying = isPlaying();
+        track = (track + 1) % TRACKS.length;
+        if (wasPlaying) {
+            stop();
+            start(context);
+        }
     }
 
     private static void ramp(final MediaPlayer target, final float from, final float to, final int ms, final Runnable done) {

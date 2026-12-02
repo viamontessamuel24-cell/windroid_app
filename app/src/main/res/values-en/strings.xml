@@ -337,4 +337,5 @@
     <string name="tool_music">Music</string>
     <string name="tool_redist">Install VC++</string>
     <string name="no_redists">Download the redistributables in Drivers first</string>
+    <string name="tool_track">Change track</string>
 </resources>
