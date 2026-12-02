@@ -1100,7 +1100,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         catch (Exception e) {}
     }
 
-    private final Handler rootHandler = new Handler(android.os.Looper.getMainLooper());
+    private final android.os.Handler rootHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable rootTick = new Runnable() {
         @Override
         public void run() {
