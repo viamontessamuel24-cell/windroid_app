@@ -379,4 +379,21 @@
     <string name="tool_winecfg">Config. de Wine</string>
     <string name="tool_control">Panel de control</string>
     <string name="tool_files">Archivos</string>
+    <string name="card_drivers">Drivers</string>
+    <string name="card_appearance">Apariencia</string>
+    <string name="drivers_title">Drivers y redistribuibles</string>
+    <string name="drivers_sub">Descarga lo necesario para que los juegos abran. Las descargas van de Microsoft y necesitan internet.</string>
+    <string name="update_components">Actualizar componentes</string>
+    <string name="redist_section">Visual C++ (redistribuibles)</string>
+    <string name="download">Descargar</string>
+    <string name="downloading">Descargando…</string>
+    <string name="installed">Listo</string>
+    <string name="download_failed">Error, reintentar</string>
+    <string name="appearance_title">Apariencia</string>
+    <string name="ui_windroid">Windroid (clásico)</string>
+    <string name="ui_eco">Ahorro energético</string>
+    <string name="ui_glass">LiquidGlass</string>
+    <string name="tool_music">Música</string>
+    <string name="tool_redist">Instalar VC++</string>
+    <string name="no_redists">Descarga primero los redistribuibles en Drivers</string>
 </resources>

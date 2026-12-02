@@ -52,6 +52,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         AppUtils.setActivityTheme(this);
+        UiMode.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main_activity);
 

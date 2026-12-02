@@ -320,4 +320,21 @@
     <string name="tool_winecfg">Wine config</string>
     <string name="tool_control">Control panel</string>
     <string name="tool_files">Files</string>
+    <string name="card_drivers">Drivers</string>
+    <string name="card_appearance">Appearance</string>
+    <string name="drivers_title">Drivers and redistributables</string>
+    <string name="drivers_sub">Download what games need to launch. Downloads come from Microsoft and need internet.</string>
+    <string name="update_components">Update components</string>
+    <string name="redist_section">Visual C++ (redistributables)</string>
+    <string name="download">Download</string>
+    <string name="downloading">Downloading…</string>
+    <string name="installed">Ready</string>
+    <string name="download_failed">Failed, retry</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="ui_windroid">Windroid (classic)</string>
+    <string name="ui_eco">Power saving</string>
+    <string name="ui_glass">LiquidGlass</string>
+    <string name="tool_music">Music</string>
+    <string name="tool_redist">Install VC++</string>
+    <string name="no_redists">Download the redistributables in Drivers first</string>
 </resources>

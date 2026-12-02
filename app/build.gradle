@@ -8,12 +8,22 @@ android {
         applicationId 'com.windroid'
         minSdkVersion 26
         targetSdkVersion 28
-        versionCode 33
-        versionName "11.2"
+        versionCode 101
+        versionName "1.1"
+    }
+
+    signingConfigs {
+        windroid {
+            storeFile file('keystore/windroid-debug.keystore')
+            storePassword 'android'
+            keyAlias 'windroid'
+            keyPassword 'android'
+        }
     }
 
     buildTypes {
         debug {
+            signingConfig signingConfigs.windroid
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 

@@ -98,6 +98,35 @@ public class WindroidStartMenu extends FrameLayout {
         return cell;
     }
 
+    private View createActionCell(String glyph, String label, final Runnable action, int color) {
+        Context context = getContext();
+        LinearLayout cell = new LinearLayout(context);
+        cell.setOrientation(LinearLayout.VERTICAL);
+        cell.setGravity(Gravity.CENTER_HORIZONTAL);
+        cell.setPadding(dp(4), dp(6), dp(4), dp(4));
+        cell.setMinimumWidth(dp(76));
+        cell.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
+        TextView icon = new TextView(context);
+        icon.setText(glyph);
+        icon.setTextColor(color);
+        icon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        icon.setGravity(Gravity.CENTER);
+        cell.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        TextView text = new TextView(context);
+        text.setText(label);
+        text.setTextColor(Color.WHITE);
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+        text.setGravity(Gravity.CENTER);
+        text.setMaxLines(2);
+        text.setMaxWidth(dp(76));
+        cell.addView(text, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+        cell.setOnClickListener((v) -> {
+            close();
+            action.run();
+        });
+        return cell;
+    }
+
     private View createToolCell(String glyph, String label, final String command, int color) {
         Context context = getContext();
         LinearLayout cell = new LinearLayout(context);
@@ -174,6 +203,8 @@ public class WindroidStartMenu extends FrameLayout {
         tools.addView(createToolCell("⚙", getContext().getString(R.string.tool_winecfg), "winecfg", COLORS[2]));
         tools.addView(createToolCell("☰", getContext().getString(R.string.tool_control), "control", COLORS[3]));
         tools.addView(createToolCell("▤", getContext().getString(R.string.tool_files), "wfm", COLORS[4]));
+        tools.addView(createActionCell("♪", getContext().getString(R.string.tool_music), () -> activity.toggleMusic(), COLORS[5]));
+        tools.addView(createActionCell("⤓", getContext().getString(R.string.tool_redist), () -> activity.installRedists(), COLORS[3]));
         panel.addView(tools);
 
         View divider = new View(context);

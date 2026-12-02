@@ -32,6 +32,8 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.CardShortcuts).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_shortcuts));
         view.findViewById(R.id.CardControls).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_input_controls));
         view.findViewById(R.id.CardSettings).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_settings));
+        view.findViewById(R.id.CardDrivers).setOnClickListener((v) -> activity.showFragment(new DriversFragment()));
+        view.findViewById(R.id.CardAppearance).setOnClickListener((v) -> showAppearanceDialog(activity));
         view.findViewById(R.id.TVAbout).setOnClickListener((v) -> (new AboutDialog(activity)).show());
 
         int containersCount = 0;
@@ -45,9 +47,23 @@ public class HomeFragment extends Fragment {
         ((ActivityManager)activity.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(memoryInfo);
         ((TextView)view.findViewById(R.id.TVDeviceRam)).setText(String.format(Locale.getDefault(), getString(R.string.device_ram),
             Formatter.formatShortFileSize(activity, memoryInfo.availMem), Formatter.formatShortFileSize(activity, memoryInfo.totalMem)));
-        ((TextView)view.findViewById(R.id.TVDeviceCpu)).setText(String.format(Locale.getDefault(), getString(R.string.device_cpu),
-            getProcessorName(), Runtime.getRuntime().availableProcessors()));
+        String chipName = getProcessorName();
+        ((TextView)view.findViewById(R.id.TVDeviceCpu)).setText(chipName+" · "+Runtime.getRuntime().availableProcessors()+" núcleos");
+        ((android.widget.ImageView)view.findViewById(R.id.IVChipLogo)).setImageResource(getChipLogo(chipName));
+        UiMode.animateIn(view, R.id.CardCreate, R.id.CardDrivers, R.id.CardAppearance, R.id.CardContainers, R.id.CardShortcuts, R.id.CardControls, R.id.CardSettings);
         return view;
+    }
+
+    private void showAppearanceDialog(final MainActivity activity) {
+        final String[] names = {getString(R.string.ui_windroid), getString(R.string.ui_eco), getString(R.string.ui_glass)};
+        new android.app.AlertDialog.Builder(activity)
+            .setTitle(R.string.appearance_title)
+            .setSingleChoiceItems(names, UiMode.get(activity), (dialog, which) -> {
+                UiMode.set(activity, which);
+                dialog.dismiss();
+                activity.recreate();
+            })
+            .show();
     }
 
     private String getProcessorName() {
@@ -72,5 +88,16 @@ public class HomeFragment extends Fragment {
             catch (Exception e) {}
         }
         return name != null && !name.isEmpty() ? name : Build.HARDWARE;
+    }
+
+    private int getChipLogo(String chipName) {
+        String name = chipName.toLowerCase(Locale.ENGLISH);
+        if (name.contains("snapdragon") || name.contains("qualcomm") || name.contains("qcom") || name.contains("sm")) return R.drawable.chip_snapdragon;
+        if (name.contains("mediatek") || name.contains("mtk") || name.contains("dimensity") || name.contains("helio")) return R.drawable.chip_mediatek;
+        if (name.contains("kirin") || name.contains("hisilicon")) return R.drawable.chip_kirin;
+        if (name.contains("exynos") || name.contains("samsung")) return R.drawable.chip_exynos;
+        if (name.contains("tensor") || name.contains("google")) return R.drawable.chip_tensor;
+        if (name.contains("unisoc") || name.contains("spreadtrum")) return R.drawable.chip_unisoc;
+        return R.drawable.chip_generic;
     }
 }

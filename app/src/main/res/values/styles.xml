@@ -297,4 +297,18 @@
         <item name="android:background">@drawable/right_side_button</item>
         <item name="android:padding">6dp</item>
     </style>
+    <style name="WindroidGlass" parent="AppThemeDark">
+        <item name="colorAccent">#C084FC</item>
+        <item name="colorPrimarySurface">#66120D22</item>
+        <item name="colorSecondarySurface">#B3120D22</item>
+        <item name="colorPrimaryText">#FFFFFFFF</item>
+        <item name="colorSecondaryText">#CCC4B5FD</item>
+    </style>
+    <style name="WindroidEco" parent="AppThemeDark">
+        <item name="colorAccent">#A855F7</item>
+        <item name="colorPrimarySurface">#000000</item>
+        <item name="colorSecondarySurface">#000000</item>
+        <item name="colorPrimaryText">#FFFFFFFF</item>
+        <item name="colorSecondaryText">#FFBDBDBD</item>
+    </style>
 </resources>

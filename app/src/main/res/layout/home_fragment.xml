@@ -59,10 +59,31 @@
         </LinearLayout>
         </LinearLayout>
 
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/CardDrivers" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
+                android:background="@drawable/windroid_tile_green" android:foreground="?attr/selectableItemBackground">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_settings" android:tint="#FFFFFF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/card_drivers"
+                    android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
+            </LinearLayout>
+            <Space android:layout_width="12dp" android:layout_height="match_parent" />
+            <LinearLayout android:id="@+id/CardAppearance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
+                android:background="@drawable/windroid_tile_cyan" android:foreground="?attr/selectableItemBackground">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_settings" android:tint="#FFFFFF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/card_appearance"
+                    android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
+            </LinearLayout>
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
             android:orientation="vertical" android:background="@drawable/windroid_panel_bg">
-            <TextView android:id="@+id/TVDeviceRam" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="13sp" android:textColor="?attr/colorPrimaryText" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:id="@+id/IVChipLogo" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="12dp" android:scaleType="fitCenter" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/TVDeviceRam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="12sp" android:textColor="?attr/colorSecondaryText" />
+                </LinearLayout>
+            </LinearLayout>
             <TextView android:id="@+id/TVDeviceCpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
                 android:textSize="13sp" android:textColor="?attr/colorSecondaryText" />
         </LinearLayout>

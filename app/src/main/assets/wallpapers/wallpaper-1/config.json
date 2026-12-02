@@ -1,5 +1,6 @@
 {
-    "primaryColor": "#90a4ae",
-    "secondaryColor": "#01579b",
-    "orientation": "horizontal"
+    "primaryColor": "#0b0617",
+    "secondaryColor": "#0b0617",
+    "orientation": "horizontal",
+    "scale": 1.0
 }

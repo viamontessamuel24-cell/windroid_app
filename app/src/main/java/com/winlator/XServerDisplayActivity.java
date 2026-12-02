@@ -146,6 +146,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     @Override
     public void onCreate(Bundle savedInstanceState) {
         AppUtils.setActivityTheme(this);
+        UiMode.applyTheme(this);
         super.onCreate(savedInstanceState);
         AppUtils.hideSystemUI(this);
         AppUtils.keepScreenOn(this);
@@ -634,7 +635,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         catch (Exception e) {}
         drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
         ((WindroidStartMenu)findViewById(R.id.StartMenu)).attach(this);
-        ((WindroidTaskbar)findViewById(R.id.Taskbar)).attach(this, shortcut != null || getIntent().hasExtra("exec_path"));
+        boolean isDesktop = shortcut == null && !getIntent().hasExtra("exec_path");
+        ((WindroidTaskbar)findViewById(R.id.Taskbar)).attach(this, !isDesktop);
+        if (isDesktop) startMusicWithWave();
         containerConfigStamp = container.getConfigFile().lastModified();
 
         globalCursorSpeed = preferences.getFloat("cursor_speed", 1.0f);
@@ -1074,6 +1077,29 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     public int getContentHeight() {
         return drawerLayout.getHeight();
+    }
+
+    public void startMusicWithWave() {
+        MusicPlayer.start(this);
+        ((com.winlator.widget.WaveView)findViewById(R.id.WaveView)).showFor5Seconds();
+    }
+
+    public void toggleMusic() {
+        if (MusicPlayer.isPlaying()) MusicPlayer.stop();
+        else startMusicWithWave();
+    }
+
+    public void installRedists() {
+        java.io.File[] files = DriversFragment.redistDir(this).listFiles();
+        if (files == null || files.length == 0) {
+            com.winlator.core.AppUtils.showToast(this, R.string.no_redists);
+            return;
+        }
+        for (java.io.File file : files) {
+            if (!file.getName().endsWith(".exe")) continue;
+            String winPath = "Z:" + file.getAbsolutePath().replace('/', '\\');
+            getWinHandler().exec("start /wait \"\" \""+winPath+"\" /quiet /norestart");
+        }
     }
 
     public void openMenuDrawer() {

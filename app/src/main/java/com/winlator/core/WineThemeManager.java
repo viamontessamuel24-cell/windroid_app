@@ -21,7 +21,7 @@ import java.io.File;
 public abstract class WineThemeManager {
     public enum Theme {LIGHT, DARK}
     public enum BackgroundType {IMAGE, COLOR}
-    public static final String DEFAULT_DESKTOP_THEME = Theme.LIGHT+","+BackgroundType.IMAGE+",#0277bd";
+    public static final String DEFAULT_DESKTOP_THEME = Theme.DARK+","+BackgroundType.IMAGE+",#0b0617,"+DEFAULT_WALLPAPER_ID;
     public static final String DEFAULT_WALLPAPER_ID = "wallpaper-1";
 
     public static class ThemeInfo {
@@ -53,7 +53,7 @@ public abstract class WineThemeManager {
         File userRegFile = new File(rootDir, RootFS.WINEPREFIX+"/user.reg");
         String background = Color.red(themeInfo.backgroundColor)+" "+Color.green(themeInfo.backgroundColor)+" "+Color.blue(themeInfo.backgroundColor);
 
-        if (themeInfo.backgroundType == BackgroundType.IMAGE) createWallpaperBMPFile(context, themeInfo.wallpaperId, screenInfo);
+        if (themeInfo.backgroundType == BackgroundType.IMAGE) createWallpaperBMPFile(context, resolveWallpaperId(themeInfo), screenInfo);
 
         try (WineRegistryEditor registryEditor = new WineRegistryEditor(userRegFile)) {
             if (themeInfo.backgroundType == BackgroundType.IMAGE) {
@@ -183,6 +183,14 @@ public abstract class WineThemeManager {
 
         RootFS rootFS = RootFS.find(context);
         MSBitmap.create(outputBitmap, new File(rootFS.getRootDir(), RootFS.USER_CACHE_PATH +"/wallpaper.bmp"));
+    }
+
+    // El fondo por defecto de Windroid tiene versión oscura (wallpaper-1) y clara (wallpaper-2) según el tema de Wine
+    private static String resolveWallpaperId(ThemeInfo themeInfo) {
+        if (themeInfo.wallpaperId.equals("wallpaper-1") || themeInfo.wallpaperId.equals("wallpaper-2")) {
+            return themeInfo.theme == Theme.DARK ? "wallpaper-1" : "wallpaper-2";
+        }
+        return themeInfo.wallpaperId;
     }
 
     public static File getUserWallpaperFile(Context context) {
