@@ -21,8 +21,8 @@ import java.io.File;
 public abstract class WineThemeManager {
     public enum Theme {LIGHT, DARK}
     public enum BackgroundType {IMAGE, COLOR}
-    public static final String DEFAULT_DESKTOP_THEME = Theme.DARK+","+BackgroundType.IMAGE+",#0b0617,"+DEFAULT_WALLPAPER_ID;
     public static final String DEFAULT_WALLPAPER_ID = "wallpaper-1";
+    public static final String DEFAULT_DESKTOP_THEME = Theme.DARK+","+BackgroundType.IMAGE+",#0b0617,"+DEFAULT_WALLPAPER_ID;
 
     public static class ThemeInfo {
         public final Theme theme;

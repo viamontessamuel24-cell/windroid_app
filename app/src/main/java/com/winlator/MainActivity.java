@@ -122,6 +122,19 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == PICK_MUSIC_REQUEST) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                try {
+                    getContentResolver().takePersistableUriPermission(data.getData(), Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                }
+                catch (Exception e) {}
+                MusicPlayer.setCustomUri(this, data.getData().toString());
+                MusicPlayer.setTrack(MusicPlayer.count(this) - 1);
+                MusicPlayer.stop();
+                MusicPlayer.start(this);
+            }
+            return;
+        }
         if (requestCode == MainActivity.OPEN_FILE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             if (openFileCallback != null) {
                 openFileCallback.call(data.getData());
@@ -239,6 +252,27 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:"+getPackageName()));
             startActivity(intent);
         });
+    }
+
+    private static final int PICK_MUSIC_REQUEST = 4721;
+
+    public void pickCustomMusic() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("audio/*");
+        startActivityForResult(intent, PICK_MUSIC_REQUEST);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (getIntent() == null || !getIntent().hasExtra("edit_container_id")) MusicPlayer.start(this);
+    }
+
+    @Override
+    protected void onPause() {
+        MusicPlayer.stop();
+        super.onPause();
     }
 
     public void selectTab(int menuItemId) {

@@ -34,6 +34,16 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.CardSettings).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_settings));
         view.findViewById(R.id.CardDrivers).setOnClickListener((v) -> activity.showFragment(new DriversFragment()));
         view.findViewById(R.id.CardAppearance).setOnClickListener((v) -> showAppearanceDialog(activity));
+        view.findViewById(R.id.CardMusic).setOnClickListener((v) -> showMusicDialog(activity));
+        View rootCard = view.findViewById(R.id.CardRoot);
+        if (!com.winlator.core.RootBoost.isRooted()) rootCard.setVisibility(View.GONE);
+        rootCard.setOnClickListener((v) -> {
+            boolean on = !com.winlator.core.RootBoost.isEnabled(activity);
+            com.winlator.core.RootBoost.setEnabled(activity, on);
+            ((TextView)view.findViewById(R.id.CardRootSub)).setText(on ? "ON" : "OFF");
+        });
+        ((TextView)view.findViewById(R.id.CardRootSub)).setText(com.winlator.core.RootBoost.isEnabled(activity) ? "ON" : "OFF");
+        ((TextView)view.findViewById(R.id.CardMusicSub)).setText(MusicPlayer.isEnabled(activity) ? MusicPlayer.name(activity, MusicPlayer.getTrack()) : "OFF");
         view.findViewById(R.id.TVAbout).setOnClickListener((v) -> (new AboutDialog(activity)).show());
 
         int containersCount = 0;
@@ -54,6 +64,37 @@ public class HomeFragment extends Fragment {
         if (UiMode.get(activity) == UiMode.ECO) UiMode.applyEco(view, tiles);
         UiMode.decorate(view, tiles);
         return view;
+    }
+
+    private void showMusicDialog(final MainActivity activity) {
+        final int count = MusicPlayer.count(activity);
+        final String[] items = new String[count + 3];
+        for (int i = 0; i < count; i++) items[i] = MusicPlayer.name(activity, i);
+        items[count] = getString(R.string.music_add_own);
+        items[count + 1] = getString(R.string.music_toggle);
+        items[count + 2] = getString(R.string.music_off);
+        new android.app.AlertDialog.Builder(activity)
+            .setTitle(R.string.card_music)
+            .setItems(items, (dialog, which) -> {
+                if (which < count) {
+                    MusicPlayer.setTrack(which);
+                    MusicPlayer.setEnabled(activity, true);
+                    MusicPlayer.stop();
+                    MusicPlayer.start(activity);
+                }
+                else if (which == count) activity.pickCustomMusic();
+                else if (which == count + 1) {
+                    boolean on = !MusicPlayer.isEnabled(activity);
+                    MusicPlayer.setEnabled(activity, on);
+                    if (on) MusicPlayer.start(activity); else MusicPlayer.stop();
+                }
+                else {
+                    MusicPlayer.setEnabled(activity, false);
+                    MusicPlayer.stop();
+                }
+                activity.recreate();
+            })
+            .show();
     }
 
     private void showAppearanceDialog(final MainActivity activity) {

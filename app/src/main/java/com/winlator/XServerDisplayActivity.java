@@ -149,6 +149,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         UiMode.applyTheme(this);
         super.onCreate(savedInstanceState);
         boostDisplay();
+        MusicPlayer.stopNow();
         AppUtils.hideSystemUI(this);
         AppUtils.keepScreenOn(this);
         setContentView(R.layout.xserver_display_activity);
@@ -325,6 +326,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     @Override
     public void onResume() {
         super.onResume();
+        if (com.winlator.core.RootBoost.isEnabled(this) && com.winlator.core.RootBoost.isRooted()) rootHandler.post(rootTick);
         if (containerConfigStamp != 0 && container != null) {
             long stamp = container.getConfigFile().lastModified();
             if (stamp != containerConfigStamp) {
@@ -341,6 +343,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     @Override
     public void onPause() {
+        rootHandler.removeCallbacks(rootTick);
         ForegroundService.onPauseSession(this);
         super.onPause();
         if (environment != null && !isInPictureInPictureMode()) {
@@ -638,7 +641,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         ((WindroidStartMenu)findViewById(R.id.StartMenu)).attach(this);
         boolean isDesktop = shortcut == null && !getIntent().hasExtra("exec_path");
         ((WindroidTaskbar)findViewById(R.id.Taskbar)).attach(this, !isDesktop);
-        if (isDesktop) startMusicWithWave();
         containerConfigStamp = container.getConfigFile().lastModified();
 
         globalCursorSpeed = preferences.getFloat("cursor_speed", 1.0f);
@@ -1098,20 +1100,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         catch (Exception e) {}
     }
 
-    public void nextMusicTrack() {
-        MusicPlayer.nextTrack(this);
-        startMusicWithWave();
-    }
-
-    public void startMusicWithWave() {
-        MusicPlayer.start(this);
-        ((com.winlator.widget.WaveView)findViewById(R.id.WaveView)).showFor5Seconds();
-    }
-
-    public void toggleMusic() {
-        if (MusicPlayer.isPlaying()) MusicPlayer.stop();
-        else startMusicWithWave();
-    }
+    private final Handler rootHandler = new Handler(android.os.Looper.getMainLooper());
+    private final Runnable rootTick = new Runnable() {
+        @Override
+        public void run() {
+            new Thread(com.winlator.core.RootBoost::apply).start();
+            rootHandler.postDelayed(this, 10000);
+        }
+    };
 
     public void installRedists() {
         java.io.File[] files = DriversFragment.redistDir(this).listFiles();

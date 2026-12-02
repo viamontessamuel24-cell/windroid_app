@@ -300,7 +300,7 @@
     <string name="fgs_notification_content_else">Windroid is running in the background</string>
     <string name="save_mem_on_run_from_steam">Save memory on run from Steam</string>
     <string name="present_mode">Present Mode</string>
-    <string name="based_on_winlator"><![CDATA[Based on <a href="https://www.winlator.org">Winlator</a>]]></string>
+    <string name="based_on_winlator"><![CDATA[Based on <a href="https://www.winlator.org">Winlator</a><br/><br/>Made for the Gamer community by ByteaByteCu]]></string>
     <string name="windows_on_android">Windows on your Android</string>
     <string name="create_container_title">Create container</string>
     <string name="create_container_sub">Set up a new Windows environment in seconds</string>
@@ -338,4 +338,10 @@
     <string name="tool_redist">Install VC++</string>
     <string name="no_redists">Download the redistributables in Drivers first</string>
     <string name="tool_track">Change track</string>
+    <string name="card_music">Music</string>
+    <string name="card_root">Root mode</string>
+    <string name="root_mode">Root mode</string>
+    <string name="music_add_own">Add my music</string>
+    <string name="music_toggle">Turn on / off</string>
+    <string name="music_off">Music off</string>
 </resources>

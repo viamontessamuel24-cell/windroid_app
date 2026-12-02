@@ -359,7 +359,7 @@
     <string name="fgs_notification_content_else">Windroid se está ejecutando en segundo plano</string>
     <string name="save_mem_on_run_from_steam">Ahorrar memoria al ejecutar desde Steam</string>
     <string name="present_mode">Modo de presentación</string>
-    <string name="based_on_winlator"><![CDATA[Basado en <a href="https://www.winlator.org">Winlator</a>]]></string>
+    <string name="based_on_winlator"><![CDATA[Basado en <a href="https://www.winlator.org">Winlator</a><br/><br/>Creado para la comunidad Gamer por ByteaByteCu]]></string>
     <string name="windows_on_android">Windows en tu Android</string>
     <string name="create_container_title">Crear contenedor</string>
     <string name="create_container_sub">Prepara un entorno de Windows nuevo en segundos</string>
@@ -397,4 +397,10 @@
     <string name="tool_redist">Instalar VC++</string>
     <string name="no_redists">Descarga primero los redistribuibles en Drivers</string>
     <string name="tool_track">Cambiar pista</string>
+    <string name="card_music">Música</string>
+    <string name="card_root">Modo root</string>
+    <string name="root_mode">Modo root</string>
+    <string name="music_add_own">Añadir mi música</string>
+    <string name="music_toggle">Encender / apagar</string>
+    <string name="music_off">Apagar música</string>
 </resources>

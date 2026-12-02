@@ -76,6 +76,23 @@
                     android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
             </LinearLayout>
         </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/CardMusic" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
+                android:background="@drawable/windroid_tile_pink" android:foreground="?attr/selectableItemBackground">
+                <TextView android:id="@+id/CardMusicSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/music"
+                    android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
+            </LinearLayout>
+            <Space android:layout_width="12dp" android:layout_height="match_parent" />
+            <LinearLayout android:id="@+id/CardRoot" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
+                android:background="@drawable/windroid_tile_amber" android:foreground="?attr/selectableItemBackground">
+                <TextView android:id="@+id/CardRootSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/root_mode"
+                    android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
+            </LinearLayout>
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
             android:orientation="vertical" android:background="@drawable/windroid_panel_bg">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">

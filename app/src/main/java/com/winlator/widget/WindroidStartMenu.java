@@ -203,9 +203,7 @@ public class WindroidStartMenu extends FrameLayout {
         tools.addView(createToolCell("⚙", getContext().getString(R.string.tool_winecfg), "winecfg", COLORS[2]));
         tools.addView(createToolCell("☰", getContext().getString(R.string.tool_control), "control", COLORS[3]));
         tools.addView(createToolCell("▤", getContext().getString(R.string.tool_files), "wfm", COLORS[4]));
-        tools.addView(createActionCell("♪", getContext().getString(R.string.tool_music), () -> activity.toggleMusic(), COLORS[5]));
         tools.addView(createActionCell("⤓", getContext().getString(R.string.tool_redist), () -> activity.installRedists(), COLORS[3]));
-        tools.addView(createActionCell("⇄", getContext().getString(R.string.tool_track), () -> activity.nextMusicTrack(), COLORS[0]));
         panel.addView(tools);
 
         View divider = new View(context);
