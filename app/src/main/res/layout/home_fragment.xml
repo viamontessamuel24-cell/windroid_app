@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@drawable/windroid_home_bg">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="20dp">
 
         <ImageView android:layout_width="wrap_content" android:layout_height="44dp" android:adjustViewBounds="true"
             android:scaleType="fitStart" android:src="@drawable/windroid_wordmark" />
+        <ImageView android:id="@+id/IVMusicToggle" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginBottom="12dp"
+            android:padding="9dp" android:src="@drawable/windroid_music" android:background="@drawable/windroid_tile_pink"
+            android:clickable="true" android:focusable="true" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginBottom="22dp"
             android:text="@string/windows_on_android" android:textSize="13sp" android:textColor="?attr/colorSecondaryText" />
 
@@ -83,7 +86,8 @@
                 <TextView android:id="@+id/CardMusicSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/card_music"
                     android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
-            </LinearLayout>
+            <com.winlator.widget.WaveView android:id="@+id/MusicWave" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginTop="6dp" />
+                </LinearLayout>
             <Space android:layout_width="12dp" android:layout_height="match_parent" />
             <LinearLayout android:id="@+id/CardRoot" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"

@@ -104,7 +104,64 @@ public class DriversFragment extends Fragment {
             params.bottomMargin = dp(8);
             root.addView(row, params);
         }
+        section(activity, root, R.string.installers_title);
+        TextView warn = new TextView(activity);
+        warn.setText(R.string.installers_warning);
+        warn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        warn.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        warn.setTextColor(0xFFFBBF24);
+        warn.setPadding(0, 0, 0, dp(8));
+        root.addView(warn);
+
+        java.util.ArrayList<com.winlator.container.Container> containers = new com.winlator.container.ContainerManager(activity).getContainers();
+        java.io.File[] installers = null;
+        if (!containers.isEmpty()) {
+            final com.winlator.container.Container container = containers.get(0);
+            installers = new java.io.File(container.getRootDir(), ".wine/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/Installers").listFiles();
+            if (installers != null) {
+                for (final java.io.File file : installers) {
+                    LinearLayout row = new LinearLayout(activity);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setPadding(dp(14), dp(12), dp(14), dp(12));
+                    row.setBackgroundResource(R.drawable.windroid_panel_bg);
+                    TextView name = new TextView(activity);
+                    name.setText(file.getName().replace(".lnk", ""));
+                    name.setTextColor(0xFFF5F3FF);
+                    name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                    row.addView(name, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                    Button run = styledButton(activity, R.string.installers_run, 0xFFFBBF24);
+                    run.setOnClickListener((v) -> {
+                        android.content.Intent intent = new android.content.Intent(activity, XServerDisplayActivity.class);
+                        intent.setAction(android.content.Intent.ACTION_VIEW);
+                        intent.putExtra("container_id", container.id);
+                        intent.putExtra("exec_path", file.getPath());
+                        activity.startActivity(intent);
+                    });
+                    row.addView(run, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                    params.bottomMargin = dp(8);
+                    root.addView(row, params);
+                }
+            }
+        }
+        if (installers == null || installers.length == 0) {
+            TextView empty = new TextView(activity);
+            empty.setText(R.string.installers_empty);
+            empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            empty.setTextColor(0xFFA394C7);
+            root.addView(empty);
+        }
         return scroll;
+    }
+
+    private void section(Context context, LinearLayout root, int textRes) {
+        TextView section = new TextView(context);
+        section.setText(textRes);
+        section.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        section.setTextColor(0xFFC084FC);
+        section.setPadding(0, dp(20), 0, dp(8));
+        root.addView(section);
     }
 
     private Button styledButton(Context context, int textRes, int color) {

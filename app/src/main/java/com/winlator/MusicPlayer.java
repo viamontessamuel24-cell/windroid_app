@@ -68,7 +68,15 @@ public abstract class MusicPlayer {
             player = null;
         }
         if (player == null) return;
-        player.setLooping(true);
+        player.setLooping(false);
+        final Context appContext = app;
+        player.setOnCompletionListener((mp) -> {
+            if (player != mp) return;
+            player = null;
+            mp.release();
+            track = (track + 1) % count(appContext);
+            start(appContext);
+        });
         player.setVolume(0f, 0f);
         if (player.getDuration() > START_MS + 5000) player.seekTo(START_MS);
         player.start();

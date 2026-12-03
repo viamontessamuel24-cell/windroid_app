@@ -43,6 +43,24 @@ public class WaveView extends View {
         postDelayed(hide, 5000);
     }
 
+    /** Onda continua mientras suena la música. */
+    public void setContinuous(boolean on) {
+        removeCallbacks(hide);
+        if (on) {
+            setVisibility(VISIBLE);
+            setAlpha(1f);
+            if (animator == null) {
+                animator = ValueAnimator.ofFloat(0f, (float)(Math.PI * 2));
+                animator.setDuration(1400);
+                animator.setRepeatCount(ValueAnimator.INFINITE);
+                animator.setInterpolator(null);
+                animator.addUpdateListener((a) -> invalidate());
+                animator.start();
+            }
+        }
+        else stopAnimation();
+    }
+
     private void stopAnimation() {
         if (animator != null) { animator.cancel(); animator = null; }
         setVisibility(GONE);

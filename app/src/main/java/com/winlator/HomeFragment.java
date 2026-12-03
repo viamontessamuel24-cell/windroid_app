@@ -35,6 +35,18 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.CardDrivers).setOnClickListener((v) -> activity.showFragment(new DriversFragment()));
         view.findViewById(R.id.CardAppearance).setOnClickListener((v) -> showAppearanceDialog(activity));
         view.findViewById(R.id.CardMusic).setOnClickListener((v) -> showMusicDialog(activity));
+        final android.widget.ImageView musicToggle = view.findViewById(R.id.IVMusicToggle);
+        final com.winlator.widget.WaveView musicWave = view.findViewById(R.id.MusicWave);
+        musicToggle.setImageAlpha(MusicPlayer.isEnabled(activity) ? 255 : 90);
+        musicWave.setContinuous(MusicPlayer.isEnabled(activity));
+        musicToggle.setOnClickListener((v) -> {
+            boolean on = !MusicPlayer.isEnabled(activity);
+            MusicPlayer.setEnabled(activity, on);
+            if (on) MusicPlayer.start(activity); else MusicPlayer.stop();
+            musicToggle.setImageAlpha(on ? 255 : 90);
+            musicWave.setContinuous(on);
+            ((TextView)view.findViewById(R.id.CardMusicSub)).setText(on ? MusicPlayer.name(activity, MusicPlayer.getTrack()) : "OFF");
+        });
         View rootCard = view.findViewById(R.id.CardRoot);
         if (!com.winlator.core.RootBoost.isRooted()) rootCard.setVisibility(View.GONE);
         rootCard.setOnClickListener((v) -> {

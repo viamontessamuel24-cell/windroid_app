@@ -344,4 +344,9 @@
     <string name="music_add_own">Add my music</string>
     <string name="music_toggle">Turn on / off</string>
     <string name="music_off">Music off</string>
+    <string name="installers_title">Wine installers</string>
+    <string name="installers_warning">VERY IMPORTANT: install these before opening games. Wine needs these components.</string>
+    <string name="installers_run">Run</string>
+    <string name="installers_empty">No installers yet. Open a container desktop once so Wine creates them.</string>
+    <string name="tool_run">Run…</string>
 </resources>

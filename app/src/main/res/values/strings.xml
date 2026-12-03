@@ -403,4 +403,9 @@
     <string name="music_add_own">Añadir mi música</string>
     <string name="music_toggle">Encender / apagar</string>
     <string name="music_off">Apagar música</string>
+    <string name="installers_title">Instaladores de Wine</string>
+    <string name="installers_warning">MUY IMPORTANTE: instala estos antes de abrir los juegos. Son los componentes que Wine necesita.</string>
+    <string name="installers_run">Ejecutar</string>
+    <string name="installers_empty">Aún no hay instaladores. Abre el escritorio de un contenedor una vez para que Wine los cree.</string>
+    <string name="tool_run">Ejecutar…</string>
 </resources>

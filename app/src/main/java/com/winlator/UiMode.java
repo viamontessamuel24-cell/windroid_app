@@ -53,6 +53,7 @@ public abstract class UiMode {
         for (int i = 0; i < ids.length; i++) {
             final View view = root.findViewById(ids[i]);
             if (view == null) continue;
+            view.setBackgroundResource(R.drawable.windroid_glass_card);
             view.setAlpha(0f);
             view.setTranslationY(28f * density);
             view.animate().alpha(1f).translationY(0f).setStartDelay(i * 70L).setDuration(460)

@@ -54,7 +54,7 @@ public class WindroidStartMenu extends FrameLayout {
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setBackgroundResource(R.drawable.windroid_start_bg);
         panel.setClickable(true);
-        panel.setPadding(dp(14), dp(12), dp(14), dp(10));
+        panel.setPadding(dp(10), dp(8), dp(10), dp(8));
         addView(panel, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
     }
 
@@ -71,22 +71,22 @@ public class WindroidStartMenu extends FrameLayout {
         LinearLayout cell = new LinearLayout(context);
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setGravity(Gravity.CENTER_HORIZONTAL);
-        cell.setPadding(dp(4), dp(8), dp(4), dp(6));
-        cell.setMinimumWidth(dp(76));
+        cell.setPadding(dp(3), dp(5), dp(3), dp(4));
+        cell.setMinimumWidth(dp(60));
         cell.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
 
         ImageView icon = new ImageView(context);
         if (item.getIcon() != null) icon.setImageDrawable(item.getIcon().getConstantState() != null ? item.getIcon().getConstantState().newDrawable().mutate() : item.getIcon());
         icon.setColorFilter(color, PorterDuff.Mode.SRC_IN);
-        cell.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        cell.addView(icon, new LinearLayout.LayoutParams(dp(22), dp(22)));
 
         TextView label = new TextView(context);
         label.setText(item.getTitle());
         label.setTextColor(Color.WHITE);
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9);
         label.setGravity(Gravity.CENTER);
         label.setMaxLines(2);
-        label.setMaxWidth(dp(76));
+        label.setMaxWidth(dp(60));
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         labelParams.topMargin = dp(4);
         cell.addView(label, labelParams);
@@ -103,22 +103,22 @@ public class WindroidStartMenu extends FrameLayout {
         LinearLayout cell = new LinearLayout(context);
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setGravity(Gravity.CENTER_HORIZONTAL);
-        cell.setPadding(dp(4), dp(6), dp(4), dp(4));
-        cell.setMinimumWidth(dp(76));
+        cell.setPadding(dp(3), dp(4), dp(3), dp(3));
+        cell.setMinimumWidth(dp(60));
         cell.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
         TextView icon = new TextView(context);
         icon.setText(glyph);
         icon.setTextColor(color);
-        icon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        icon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         icon.setGravity(Gravity.CENTER);
-        cell.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        cell.addView(icon, new LinearLayout.LayoutParams(dp(22), dp(22)));
         TextView text = new TextView(context);
         text.setText(label);
         text.setTextColor(Color.WHITE);
-        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9);
         text.setGravity(Gravity.CENTER);
         text.setMaxLines(2);
-        text.setMaxWidth(dp(76));
+        text.setMaxWidth(dp(60));
         cell.addView(text, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         cell.setOnClickListener((v) -> {
             close();
@@ -132,25 +132,25 @@ public class WindroidStartMenu extends FrameLayout {
         LinearLayout cell = new LinearLayout(context);
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setGravity(Gravity.CENTER_HORIZONTAL);
-        cell.setPadding(dp(4), dp(6), dp(4), dp(4));
-        cell.setMinimumWidth(dp(76));
+        cell.setPadding(dp(3), dp(4), dp(3), dp(3));
+        cell.setMinimumWidth(dp(60));
         cell.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
 
         TextView icon = new TextView(context);
         icon.setText(glyph);
         icon.setTextColor(color);
-        icon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        icon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         icon.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         icon.setGravity(Gravity.CENTER);
-        cell.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        cell.addView(icon, new LinearLayout.LayoutParams(dp(22), dp(22)));
 
         TextView text = new TextView(context);
         text.setText(label);
         text.setTextColor(Color.WHITE);
-        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9);
         text.setGravity(Gravity.CENTER);
         text.setMaxLines(2);
-        text.setMaxWidth(dp(76));
+        text.setMaxWidth(dp(60));
         cell.addView(text, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
         cell.setOnClickListener((v) -> {
@@ -173,7 +173,7 @@ public class WindroidStartMenu extends FrameLayout {
 
         int screenDp = (int)(getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density);
         GridLayout grid = new GridLayout(context);
-        grid.setColumnCount(screenDp >= 560 ? 6 : 4);
+        grid.setColumnCount(screenDp >= 560 ? 8 : 5);
 
         Menu menu = activity.getStartMenuItems();
         MenuItem exitItem = null;
@@ -197,13 +197,14 @@ public class WindroidStartMenu extends FrameLayout {
         panel.addView(toolsTitle);
 
         GridLayout tools = new GridLayout(context);
-        tools.setColumnCount(screenDp >= 560 ? 6 : 4);
+        tools.setColumnCount(screenDp >= 560 ? 8 : 5);
         tools.addView(createToolCell(">_", getContext().getString(R.string.tool_cmd), "wineconsole cmd", COLORS[0]));
         tools.addView(createToolCell("RG", getContext().getString(R.string.tool_regedit), "regedit", COLORS[1]));
         tools.addView(createToolCell("⚙", getContext().getString(R.string.tool_winecfg), "winecfg", COLORS[2]));
         tools.addView(createToolCell("☰", getContext().getString(R.string.tool_control), "control", COLORS[3]));
         tools.addView(createToolCell("▤", getContext().getString(R.string.tool_files), "wfm", COLORS[4]));
         tools.addView(createActionCell("⤓", getContext().getString(R.string.tool_redist), () -> activity.installRedists(), COLORS[3]));
+        tools.addView(createActionCell("▶", getContext().getString(R.string.tool_run), () -> activity.showRunDialog(), COLORS[1]));
         panel.addView(tools);
 
         View divider = new View(context);

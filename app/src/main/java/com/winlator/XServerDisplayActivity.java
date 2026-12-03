@@ -1122,6 +1122,20 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         }
     }
 
+    public void showRunDialog() {
+        final android.widget.EditText input = new android.widget.EditText(this);
+        input.setHint("notepad, cmd, C:\\programa.exe");
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(R.string.tool_run)
+            .setView(input)
+            .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                String command = input.getText().toString().trim();
+                if (!command.isEmpty()) getWinHandler().exec(command);
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
     public void openMenuDrawer() {
         if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
         else drawerLayout.closeDrawers();
