@@ -116,8 +116,8 @@ public class DriversFragment extends Fragment {
         java.util.ArrayList<com.winlator.container.Container> containers = new com.winlator.container.ContainerManager(activity).getContainers();
         java.io.File[] installers = null;
         if (!containers.isEmpty()) {
-            final com.winlator.container.Container container = containers.get(0);
-            installers = new java.io.File(container.getRootDir(), ".wine/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/Installers").listFiles();
+            final com.winlator.container.Container firstContainer = containers.get(0);
+            installers = new java.io.File(firstContainer.getRootDir(), ".wine/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/Installers").listFiles();
             if (installers != null) {
                 for (final java.io.File file : installers) {
                     LinearLayout row = new LinearLayout(activity);
@@ -134,7 +134,7 @@ public class DriversFragment extends Fragment {
                     run.setOnClickListener((v) -> {
                         android.content.Intent intent = new android.content.Intent(activity, XServerDisplayActivity.class);
                         intent.setAction(android.content.Intent.ACTION_VIEW);
-                        intent.putExtra("container_id", container.id);
+                        intent.putExtra("container_id", firstContainer.id);
                         intent.putExtra("exec_path", file.getPath());
                         activity.startActivity(intent);
                     });
