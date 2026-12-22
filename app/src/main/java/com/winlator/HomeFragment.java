@@ -34,6 +34,7 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.CardSettings).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_settings));
         view.findViewById(R.id.CardDrivers).setOnClickListener((v) -> activity.showFragment(new DriversFragment()));
         view.findViewById(R.id.CardAppearance).setOnClickListener((v) -> showAppearanceDialog(activity));
+        view.findViewById(R.id.CardScan).setOnClickListener((v) -> activity.showFragment(new GameScannerFragment()));
         view.findViewById(R.id.CardMusic).setOnClickListener((v) -> showMusicDialog(activity));
         final android.widget.ImageView musicToggle = view.findViewById(R.id.IVMusicToggle);
         final com.winlator.widget.WaveView musicWave = view.findViewById(R.id.MusicWave);
@@ -48,13 +49,18 @@ public class HomeFragment extends Fragment {
             ((TextView)view.findViewById(R.id.CardMusicSub)).setText(on ? MusicPlayer.name(activity, MusicPlayer.getTrack()) : "OFF");
         });
         View rootCard = view.findViewById(R.id.CardRoot);
-        if (!com.winlator.core.RootBoost.isRooted()) rootCard.setVisibility(View.GONE);
-        rootCard.setOnClickListener((v) -> {
-            boolean on = !com.winlator.core.RootBoost.isEnabled(activity);
-            com.winlator.core.RootBoost.setEnabled(activity, on);
-            ((TextView)view.findViewById(R.id.CardRootSub)).setText(on ? "ON" : "OFF");
-        });
-        ((TextView)view.findViewById(R.id.CardRootSub)).setText(com.winlator.core.RootBoost.isEnabled(activity) ? "ON" : "OFF");
+        if (com.winlator.core.RootBoost.isRooted()) {
+            rootCard.setOnClickListener((v) -> {
+                boolean on = !com.winlator.core.RootBoost.isEnabled(activity);
+                com.winlator.core.RootBoost.setEnabled(activity, on);
+                ((TextView)view.findViewById(R.id.CardRootSub)).setText(on ? "ON" : "OFF");
+            });
+            ((TextView)view.findViewById(R.id.CardRootSub)).setText(com.winlator.core.RootBoost.isEnabled(activity) ? "ON" : "OFF");
+        }
+        else {
+            ((TextView)view.findViewById(R.id.CardRootSub)).setText(R.string.root_guide_cta);
+            rootCard.setOnClickListener((v) -> showMagiskGuide(activity));
+        }
         ((TextView)view.findViewById(R.id.CardMusicSub)).setText(MusicPlayer.isEnabled(activity) ? MusicPlayer.name(activity, MusicPlayer.getTrack()) : "OFF");
         view.findViewById(R.id.TVAbout).setOnClickListener((v) -> (new AboutDialog(activity)).show());
 
@@ -76,6 +82,22 @@ public class HomeFragment extends Fragment {
         if (UiMode.get(activity) == UiMode.ECO) UiMode.applyEco(view, tiles);
         UiMode.decorate(view, tiles);
         return view;
+    }
+
+    private void showMagiskGuide(final MainActivity activity) {
+        new android.app.AlertDialog.Builder(activity)
+            .setTitle(R.string.root_guide_title)
+            .setMessage(R.string.root_guide_body)
+            .setPositiveButton(R.string.root_guide_open_magisk, (dialog, which) -> {
+                try {
+                    activity.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://topjohnwu.github.io/Magisk/install.html")));
+                }
+                catch (Exception e) {
+                    com.winlator.core.AppUtils.showToast(activity, R.string.root_guide_no_browser);
+                }
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 
     private void showMusicDialog(final MainActivity activity) {

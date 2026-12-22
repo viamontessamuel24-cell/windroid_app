@@ -5,5 +5,15 @@
     <item android:title="-force-dx9" />
     <item android:title="-force-d3d9" />
     <item android:title="-force-d3d11" />
+    <item android:title="-force-vulkan" />
+    <item android:title="-force-glcore" />
+    <item android:title="-popupwindow" />
+    <item android:title="-window-mode exclusive" />
     <item android:title="/d3d9" />
+    <item android:title="-dx11" />
+    <item android:title="-sm4" />
+    <item android:title="-novid" />
+    <item android:title="-windowed" />
+    <item android:title="-noborder" />
+    <item android:title="-nojoy" />
 </menu>

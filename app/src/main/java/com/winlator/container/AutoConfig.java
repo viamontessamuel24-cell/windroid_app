@@ -39,7 +39,7 @@ public abstract class AutoConfig {
     }
 
     private static class Analysis {
-        boolean d3d12, d3d11, d3d10, d3d9, d3d8, d3d7, ddraw, opengl, unity;
+        boolean d3d12, d3d11, d3d10, d3d9, d3d8, d3d7, ddraw, opengl, unity, unreal, source;
     }
 
     public static boolean isSnapdragon() {
@@ -146,6 +146,9 @@ public abstract class AutoConfig {
                     String lower = name.toLowerCase(Locale.ENGLISH);
                     if (lower.equals("unityplayer.dll")) analysis.unity = true;
                     if (lower.endsWith("_data") && new File(dir, name+"/Managed").isDirectory()) analysis.unity = true;
+                    if (lower.equals("engine.dll") || new File(dir, "Engine").isDirectory()) analysis.unreal = true;
+                    if (lower.startsWith("engine") && lower.endsWith(".dll") && dir.getName().equalsIgnoreCase("bin")) analysis.unreal = true;
+                    if (lower.contains("hl2") || lower.equals("server.dll") && new File(dir, "../hl2.exe").exists()) analysis.source = true;
                     if (lower.endsWith(".dll") && scanned < 30) {
                         collectImports(new File(dir, name), analysis);
                         scanned++;
@@ -164,6 +167,13 @@ public abstract class AutoConfig {
         return DXWrappers.DXVK;
     }
 
+    private static LaunchArgsCatalog.Engine detectEngine(Analysis a) {
+        if (a.unity) return LaunchArgsCatalog.Engine.UNITY;
+        if (a.unreal) return LaunchArgsCatalog.Engine.UNREAL;
+        if (a.source) return LaunchArgsCatalog.Engine.SOURCE;
+        return LaunchArgsCatalog.Engine.GENERIC;
+    }
+
     public static List<Profile> buildLadder(Container container, Shortcut shortcut) {
         Analysis analysis = new Analysis();
         if (!shortcut.isLinkPath()) {
@@ -175,7 +185,10 @@ public abstract class AutoConfig {
 
         String dx = pickWrapper(analysis);
         String alt = dx.equals(DXWrappers.DXVK) ? DXWrappers.WINED3D : (dx.equals(DXWrappers.VKD3D) ? DXWrappers.DXVK : (dx.equals(DXWrappers.CNC_DDRAW) ? DXWrappers.WINED3D : DXWrappers.DXVK));
-        String unityArgs = analysis.unity ? "-force-gfx-direct" : "";
+        LaunchArgsCatalog.Engine engine = detectEngine(analysis);
+        String unityArgs = engine == LaunchArgsCatalog.Engine.UNITY ? "-force-gfx-direct"
+            : engine == LaunchArgsCatalog.Engine.SOURCE ? "-novid"
+            : "";
 
         List<Profile> ladder = new ArrayList<>();
         ladder.add(new Profile(dx, Box64Preset.PERFORMANCE, "", false));

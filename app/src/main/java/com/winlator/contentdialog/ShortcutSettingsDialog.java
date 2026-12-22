@@ -117,6 +117,15 @@ public class ShortcutSettingsDialog extends ContentDialog {
             }
         });
 
+        findViewById(R.id.BTHelpExtraArgs).setOnClickListener((v) -> {
+            boolean spanish = java.util.Locale.getDefault().getLanguage().equals("es");
+            new android.app.AlertDialog.Builder(context)
+                .setTitle(R.string.launch_args_guide_title)
+                .setMessage(android.text.Html.fromHtml(com.winlator.container.LaunchArgsCatalog.buildGuideHtml(spanish), android.text.Html.FROM_HTML_MODE_LEGACY))
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+        });
+
         findViewById(R.id.BTExtraArgsMenu).setOnClickListener((v) -> {
             PopupMenu popupMenu = new PopupMenu(context, v);
             popupMenu.inflate(R.menu.extra_args_popup_menu);

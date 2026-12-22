@@ -1,0 +1,123 @@
+package com.winlator.container;
+
+/**
+ * Catálogo de argumentos de lanzamiento (los que se le pasan al .exe del juego), con qué hace cada uno
+ * y cuándo usarlo. Es la MISMA lista que usan el menú "+" de Ajustes del acceso directo, la guía completa
+ * y la autoconfiguración (AutoConfig), para que el usuario y el sistema usen siempre la misma información.
+ */
+public abstract class LaunchArgsCatalog {
+    public enum Engine { UNITY, UNREAL, SOURCE, GENERIC }
+
+    public static class Arg {
+        public final String flag;
+        public final String titleEs, titleEn;
+        public final String descEs, descEn;
+        public final Engine[] engines;
+
+        public Arg(String flag, String titleEs, String titleEn, String descEs, String descEn, Engine... engines) {
+            this.flag = flag;
+            this.titleEs = titleEs;
+            this.titleEn = titleEn;
+            this.descEs = descEs;
+            this.descEn = descEn;
+            this.engines = engines;
+        }
+    }
+
+    public static final Arg[] ALL = {
+        new Arg("-force-d3d11", "Forzar Direct3D 11", "Force Direct3D 11",
+            "Obliga al juego a usar Direct3D 11 en vez de elegir él solo. En Windroid esto pasa por DXVK, que lo traduce a Vulkan. Útil cuando el juego arranca en una API que rinde peor por defecto.",
+            "Forces the game to use Direct3D 11 instead of picking automatically. In Windroid this goes through DXVK (translated to Vulkan). Useful when the game defaults to a slower API.",
+            Engine.UNITY, Engine.GENERIC),
+        new Arg("-force-d3d11-singlethreaded", "Direct3D 11 en un solo hilo", "Direct3D 11 single-threaded",
+            "Como el anterior, pero evita que el juego reparta el renderizado en varios hilos. A veces arregla parpadeos o cuelgues en juegos de Unity viejos, a cambio de algo de rendimiento.",
+            "Same as above, but stops the game from spreading rendering across threads. Sometimes fixes flicker or hangs in older Unity games, at some cost to performance.",
+            Engine.UNITY),
+        new Arg("-force-d3d9", "Forzar Direct3D 9", "Force Direct3D 9",
+            "Obliga a usar Direct3D 9 (vía DXVK). Suele ser la opción con más compatibilidad y menos consumo en juegos antiguos o con gráficos simples.",
+            "Forces Direct3D 9 (via DXVK). Usually the most compatible and lightest option for old or simple-graphics games.",
+            Engine.UNITY, Engine.GENERIC),
+        new Arg("-force-dx9", "Forzar DX9 (alternativa)", "Force DX9 (alternate)",
+            "Variante del flag anterior que usan algunos juegos de Unity. Si -force-d3d9 no hace nada, prueba este.",
+            "Alternate form of the flag above used by some Unity games. If -force-d3d9 does nothing, try this one.",
+            Engine.UNITY),
+        new Arg("-force-vulkan", "Forzar Vulkan", "Force Vulkan",
+            "Obliga al juego a usar Vulkan directamente, sin pasar por DXVK. Solo sirve si el juego de verdad lleva un renderizador Vulkan; si no, no hace nada.",
+            "Forces the game to use Vulkan directly, skipping DXVK. Only works if the game actually ships a Vulkan renderer; otherwise it does nothing.",
+            Engine.UNITY),
+        new Arg("-force-glcore", "Forzar OpenGL moderno", "Force modern OpenGL",
+            "Usa OpenGL en vez de Direct3D o Vulkan. En Snapdragon pasa por Zink. Es la opción más lenta normalmente; pruébala solo si las demás fallan.",
+            "Uses OpenGL instead of Direct3D or Vulkan. On Snapdragon this goes through Zink. Usually the slowest option; try it only if the others fail.",
+            Engine.UNITY),
+        new Arg("-force-gfx-direct", "Sin hilo gráfico aparte", "No separate render thread",
+            "Desactiva el hilo de render separado de Unity. Arregla congelados y pantallas negras al arrancar en bastantes juegos hechos con Unity.",
+            "Disables Unity's separate render thread. Fixes freezes and black screens on startup in many Unity-made games.",
+            Engine.UNITY),
+        new Arg("-popupwindow", "Ventana sin bordes", "Borderless window",
+            "Abre el juego en una ventana sin bordes en vez de pantalla completa real. Ayuda quitar tirones al cambiar de ventana en el escritorio.",
+            "Opens the game in a borderless window instead of true fullscreen. Helps avoid stutter when switching windows on the desktop.",
+            Engine.UNITY),
+        new Arg("-window-mode exclusive", "Pantalla completa exclusiva", "Exclusive fullscreen",
+            "Pide pantalla completa exclusiva (el juego controla la pantalla entero). A veces da más FPS que el modo ventana sin bordes.",
+            "Requests exclusive fullscreen (the game takes over the whole screen). Sometimes gives more FPS than borderless windowed mode.",
+            Engine.UNITY),
+        new Arg("/d3d9", "Direct3D 9 (motor Unreal)", "Direct3D 9 (Unreal engine)",
+            "Equivalente a -force-d3d9 pero para juegos hechos con Unreal Engine 3/4 antiguos.",
+            "Equivalent to -force-d3d9 but for games made with older Unreal Engine 3/4.",
+            Engine.UNREAL),
+        new Arg("-dx11", "Direct3D 11 (motor Unreal)", "Direct3D 11 (Unreal engine)",
+            "Fuerza Direct3D 11 en juegos de Unreal Engine. Es el equilibrio habitual entre compatibilidad y rendimiento en ese motor.",
+            "Forces Direct3D 11 on Unreal Engine games. The usual balance of compatibility and performance for that engine.",
+            Engine.UNREAL),
+        new Arg("-sm4", "Shaders de nivel 4 (más compatibles)", "Shader Model 4 (more compatible)",
+            "Baja la calidad de los shaders de Unreal a un nivel más simple. Sirve cuando el juego no abre por un error de shaders o de GPU no soportada.",
+            "Lowers Unreal's shader quality to a simpler level. Useful when the game fails to open due to a shader or unsupported-GPU error.",
+            Engine.UNREAL),
+        new Arg("-novid", "Saltar vídeos de inicio", "Skip intro videos",
+            "Se salta los vídeos de las marcas al abrir (motor Source: Half-Life 2, CS, Left 4 Dead...). Arranca más rápido y evita algún cuelgue en esos vídeos.",
+            "Skips the intro/logo videos on startup (Source engine: Half-Life 2, CS, Left 4 Dead...). Starts faster and avoids some hangs during those videos.",
+            Engine.SOURCE),
+        new Arg("-windowed", "Modo ventana", "Windowed mode",
+            "Abre el juego en una ventana en vez de pantalla completa (motor Source). Útil para probar que arranca antes de forzar pantalla completa.",
+            "Opens the game in a window instead of fullscreen (Source engine). Useful to confirm it launches before forcing fullscreen.",
+            Engine.SOURCE),
+        new Arg("-noborder", "Quitar bordes de ventana", "Remove window border",
+            "Combinado con -windowed, quita el marco de la ventana para que se vea como pantalla completa sin serlo.",
+            "Combined with -windowed, removes the window frame so it looks like fullscreen without being it.",
+            Engine.SOURCE),
+        new Arg("-nojoy", "Desactivar mando por software", "Disable software joystick",
+            "Apaga el soporte de mando propio del juego (motor Source), útil si el mando va mal o se mueve solo la cámara.",
+            "Turns off the game's own joystick support (Source engine), useful if the controller behaves badly or the camera drifts on its own.",
+            Engine.SOURCE),
+    };
+
+    public static Arg[] forEngine(Engine engine) {
+        java.util.ArrayList<Arg> result = new java.util.ArrayList<>();
+        for (Arg arg : ALL) {
+            for (Engine e : arg.engines) if (e == engine || engine == Engine.GENERIC) { result.add(arg); break; }
+        }
+        return result.toArray(new Arg[0]);
+    }
+
+    /** Guía completa en HTML, agrupada por motor, para mostrarla en un diálogo o pantalla. */
+    public static String buildGuideHtml(boolean spanish) {
+        StringBuilder html = new StringBuilder();
+        String[] headers = spanish
+            ? new String[]{"Unity", "Unreal Engine", "Source (Valve)"}
+            : new String[]{"Unity", "Unreal Engine", "Source (Valve)"};
+        Engine[] groups = {Engine.UNITY, Engine.UNREAL, Engine.SOURCE};
+        for (int g = 0; g < groups.length; g++) {
+            html.append("<b>").append(headers[g]).append("</b><br/>");
+            for (Arg arg : ALL) {
+                boolean matches = false;
+                for (Engine e : arg.engines) if (e == groups[g]) matches = true;
+                if (!matches) continue;
+                html.append("<br/><i>").append(arg.flag).append("</i> — ")
+                    .append(spanish ? arg.titleEs : arg.titleEn).append("<br/>")
+                    .append(spanish ? arg.descEs : arg.descEn).append("<br/>");
+            }
+            html.append("<br/>");
+        }
+        return html.toString();
+    }
+}

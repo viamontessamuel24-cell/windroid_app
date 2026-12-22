@@ -356,6 +356,11 @@
                             style="@style/ListMenuButton"
                             android:id="@+id/BTExtraArgsMenu"
                             android:src="@drawable/icon_menu" />
+
+                        <ImageButton
+                            style="@style/ListMenuButton"
+                            android:id="@+id/BTHelpExtraArgs"
+                            android:src="@drawable/icon_help" />
                     </LinearLayout>
 
                     <CheckBox

@@ -408,4 +408,16 @@
     <string name="installers_run">Ejecutar</string>
     <string name="installers_empty">Aún no hay instaladores. Abre el escritorio de un contenedor una vez para que Wine los cree.</string>
     <string name="tool_run">Ejecutar…</string>
+    <string name="scan_games_title">Buscar juegos y programas</string>
+    <string name="scan_games_sub">Revisa el contenedor y encuentra los .exe que todavía no tienen acceso directo.</string>
+    <string name="scan_games_no_container">Crea un contenedor primero para poder buscar.</string>
+    <string name="scan_games_none_found">No se encontró nada nuevo. Todo lo instalado ya tiene su acceso directo.</string>
+    <string name="scan_games_add">Crear %1$d accesos directos</string>
+    <string name="scan_games_done">%1$d accesos directos creados</string>
+    <string name="root_guide_cta">Ver cómo rootear (avanzado)</string>
+    <string name="root_guide_title">⚠️ Rootear tu teléfono</string>
+    <string name="root_guide_body"><![CDATA[Rootear con Magisk da más rendimiento, pero:<br/><br/>• Borra TODOS los datos del teléfono (copia de seguridad antes).<br/>• Puede anular la garantía.<br/>• Un paso mal hecho puede dejarlo sin arrancar.<br/><br/>Pasos generales: 1) desbloquea el bootloader de tu modelo (lo hace tu fabricante, cada uno es distinto), 2) extrae el boot.img de tu ROM, 3) pátchalo con la app Magisk, 4) flashea el boot.img parcheado. Windroid NO rootea el teléfono por ti: solo detecta el root cuando ya existe.]]></string>
+    <string name="root_guide_open_magisk">Abrir guía de Magisk</string>
+    <string name="root_guide_no_browser">No se pudo abrir el navegador</string>
+    <string name="launch_args_guide_title">Guía de argumentos de lanzamiento</string>
 </resources>
