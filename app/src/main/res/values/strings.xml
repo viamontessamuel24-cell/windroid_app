@@ -416,7 +416,7 @@
     <string name="scan_games_done">%1$d accesos directos creados</string>
     <string name="root_guide_cta">Ver cómo rootear (avanzado)</string>
     <string name="root_guide_title">⚠️ Rootear tu teléfono</string>
-    <string name="root_guide_body"><![CDATA[Rootear con Magisk da más rendimiento, pero:<br/><br/>• Borra TODOS los datos del teléfono (copia de seguridad antes).<br/>• Puede anular la garantía.<br/>• Un paso mal hecho puede dejarlo sin arrancar.<br/><br/>Pasos generales: 1) desbloquea el bootloader de tu modelo (lo hace tu fabricante, cada uno es distinto), 2) extrae el boot.img de tu ROM, 3) pátchalo con la app Magisk, 4) flashea el boot.img parcheado. Windroid NO rootea el teléfono por ti: solo detecta el root cuando ya existe.]]></string>
+    <string name="root_guide_body">Rootear con Magisk da más rendimiento, pero:\n\n• Borra TODOS los datos del teléfono (copia de seguridad antes).\n• Puede anular la garantía.\n• Un paso mal hecho puede dejarlo sin arrancar.\n\nPasos generales: 1) desbloquea el bootloader de tu modelo (lo hace tu fabricante, cada uno es distinto), 2) extrae el boot.img de tu ROM, 3) pátchalo con la app Magisk, 4) flashea el boot.img parcheado.\n\nWindroid NO rootea el teléfono por ti: solo detecta el root cuando ya existe.</string>
     <string name="root_guide_open_magisk">Abrir guía de Magisk</string>
     <string name="root_guide_no_browser">No se pudo abrir el navegador</string>
     <string name="launch_args_guide_title">Guía de argumentos de lanzamiento</string>

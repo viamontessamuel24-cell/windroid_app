@@ -357,7 +357,7 @@
     <string name="scan_games_done">%1$d shortcuts created</string>
     <string name="root_guide_cta">See how to root (advanced)</string>
     <string name="root_guide_title">⚠️ Rooting your phone</string>
-    <string name="root_guide_body"><![CDATA[Rooting with Magisk gives more performance, but:<br/><br/>• It wipes ALL data on your phone (back up first).<br/>• It can void the warranty.<br/>• A wrong step can leave it unable to boot.<br/><br/>General steps: 1) unlock your model's bootloader (done by your manufacturer, each one is different), 2) extract boot.img from your ROM, 3) patch it with the Magisk app, 4) flash the patched boot.img. Windroid does NOT root the phone for you: it only detects root once it already exists.]]></string>
+    <string name="root_guide_body">Rooting with Magisk gives more performance, but:\n\n• It wipes ALL data on your phone (back up first).\n• It can void the warranty.\n• A wrong step can leave it unable to boot.\n\nGeneral steps: 1) unlock your model\'s bootloader (done by your manufacturer, each one is different), 2) extract boot.img from your ROM, 3) patch it with the Magisk app, 4) flash the patched boot.img.\n\nWindroid does NOT root the phone for you: it only detects root once it already exists.</string>
     <string name="root_guide_open_magisk">Open Magisk guide</string>
     <string name="root_guide_no_browser">Could not open the browser</string>
     <string name="launch_args_guide_title">Launch arguments guide</string>
