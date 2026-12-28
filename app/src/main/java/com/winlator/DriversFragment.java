@@ -71,16 +71,49 @@ public class DriversFragment extends Fragment {
         sub.setPadding(0, dp(4), 0, dp(16));
         root.addView(sub);
 
+        java.util.ArrayList<com.winlator.container.Container> allContainers = new com.winlator.container.ContainerManager(activity).getContainers();
+        final com.winlator.container.Container mainContainer = !allContainers.isEmpty() ? allContainers.get(0) : null;
+
+        TextView wineSection = new TextView(activity);
+        wineSection.setText(R.string.wine_section);
+        wineSection.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        wineSection.setTextColor(0xFFC084FC);
+        root.addView(wineSection);
+
+        TextView wineInfo = new TextView(activity);
+        wineInfo.setText(R.string.wine_version_info);
+        wineInfo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        wineInfo.setTextColor(0xFFA394C7);
+        wineInfo.setPadding(0, dp(4), 0, dp(10));
+        root.addView(wineInfo);
+
         Button update = styledButton(activity, R.string.update_components, 0xFFA855F7);
-        update.setOnClickListener((v) -> activity.showFragment(new SettingsFragment()));
+        update.setEnabled(mainContainer != null);
+        update.setOnClickListener((v) -> {
+            if (mainContainer != null) activity.showFragment(new ContainerDetailFragment(mainContainer.id));
+        });
         root.addView(update, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        TextView updateHint = new TextView(activity);
+        updateHint.setText(R.string.update_components_hint);
+        updateHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        updateHint.setTextColor(0xFFA394C7);
+        updateHint.setPadding(0, dp(6), 0, dp(0));
+        root.addView(updateHint);
 
         TextView section = new TextView(activity);
         section.setText(R.string.redist_section);
         section.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         section.setTextColor(0xFFC084FC);
-        section.setPadding(0, dp(20), 0, dp(8));
+        section.setPadding(0, dp(20), 0, dp(4));
         root.addView(section);
+
+        TextView redistHint = new TextView(activity);
+        redistHint.setText(R.string.redist_hint);
+        redistHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        redistHint.setTextColor(0xFFA394C7);
+        redistHint.setPadding(0, 0, 0, dp(8));
+        root.addView(redistHint);
 
         for (final String[] item : REDISTS) {
             LinearLayout row = new LinearLayout(activity);

@@ -420,4 +420,8 @@
     <string name="root_guide_open_magisk">Abrir guía de Magisk</string>
     <string name="root_guide_no_browser">No se pudo abrir el navegador</string>
     <string name="launch_args_guide_title">Guía de argumentos de lanzamiento</string>
+    <string name="wine_section">Versión de Wine</string>
+    <string name="wine_version_info">Windroid usa Wine 10.10. Para instalar OTRA versión (por ejemplo una más nueva de la comunidad Winlator), descárgala como archivo .tzst y, dentro de un contenedor, ve a Ajustes del contenedor &gt; Avanzado &gt; Instalar Wine &gt; elegir archivo.</string>
+    <string name="update_components_hint">Se abre el contenedor. Baja hasta "Avanzado" para cambiar la versión de Box64, DXVK, VKD3D o Turnip.</string>
+    <string name="redist_hint">Al pulsar Descargar, el archivo se guarda dentro de la app (no en tus Descargas). No hace falta ir a buscarlo: usa el botón ⤓ "Instalar VC++" del menú de inicio, dentro del contenedor, y se instala solo.</string>
 </resources>

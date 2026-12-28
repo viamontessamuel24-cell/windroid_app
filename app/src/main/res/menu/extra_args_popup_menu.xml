@@ -16,4 +16,16 @@
     <item android:title="-windowed" />
     <item android:title="-noborder" />
     <item android:title="-nojoy" />
+    <item android:title="-screen-width 1280" />
+    <item android:title="-screen-height 720" />
+    <item android:title="-screen-fullscreen 0" />
+    <item android:title="-force-feature-level-10-0" />
+    <item android:title="-nolog" />
+    <item android:title="-ResX=1280" />
+    <item android:title="-ResY=720" />
+    <item android:title="-onethread" />
+    <item android:title="-high" />
+    <item android:title="-heapsize 1048576" />
+    <item android:title="+fps_max 0" />
+    <item android:title="+mat_queue_mode 2" />
 </menu>

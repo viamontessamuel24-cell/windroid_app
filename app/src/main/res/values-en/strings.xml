@@ -361,4 +361,8 @@
     <string name="root_guide_open_magisk">Open Magisk guide</string>
     <string name="root_guide_no_browser">Could not open the browser</string>
     <string name="launch_args_guide_title">Launch arguments guide</string>
+    <string name="wine_section">Wine version</string>
+    <string name="wine_version_info">Windroid uses Wine 10.10. To install a DIFFERENT version (for example a newer one from the Winlator community), download it as a .tzst file and, inside a container, go to Container settings &gt; Advanced &gt; Install Wine &gt; pick file.</string>
+    <string name="update_components_hint">Opens the container. Scroll down to "Advanced" to change the Box64, DXVK, VKD3D or Turnip version.</string>
+    <string name="redist_hint">When you tap Download, the file is saved inside the app (not in your Downloads). No need to go find it: use the ⤓ "Install VC++" button in the start menu, inside the container, and it installs on its own.</string>
 </resources>

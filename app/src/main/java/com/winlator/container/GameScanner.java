@@ -7,7 +7,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Locale;
-import java.util.UUID;
 
 /**
  * Busca .exe en las carpetas donde suelen quedar los juegos y programas instalados, y los compara
@@ -23,6 +22,12 @@ public abstract class GameScanner {
     private static final String[] IGNORE_WORDS = {
         "unins", "setup", "install", "vcredist", "dxsetup", "redist", "crash", "update", "helper", "vc_redist"
     };
+    // Utilidades que ya trae Windows/Wine por defecto: no son juegos ni programas instalados por el usuario.
+    private static final String[] IGNORE_EXACT = {
+        "wmplayer", "wordpad", "iexplore", "notepad", "mspaint", "write", "explorer", "taskmgr",
+        "regedit", "control", "cmd", "wscript", "cscript", "mshta", "rundll32", "dxdiag", "osk",
+        "charmap", "magnify", "narrator", "snippingtool", "calc", "winecfg", "wine", "start"
+    };
 
     public static class Found {
         public final File exe;
@@ -35,6 +40,8 @@ public abstract class GameScanner {
     }
 
     private static boolean shouldIgnore(String lowerName) {
+        String bare = lowerName.endsWith(".exe") ? lowerName.substring(0, lowerName.length() - 4) : lowerName;
+        for (String exact : IGNORE_EXACT) if (bare.equals(exact)) return true;
         for (String word : IGNORE_WORDS) if (lowerName.contains(word)) return true;
         return false;
     }
@@ -64,7 +71,7 @@ public abstract class GameScanner {
                 if (file.getName().endsWith(".desktop")) {
                     try {
                         String path = new Shortcut(container, file).path;
-                        if (path != null && !path.isEmpty()) paths.add(path.toLowerCase(Locale.ENGLISH));
+                        if (path != null && !path.isEmpty()) paths.add(path.toLowerCase(Locale.ENGLISH).replace('\\', '/'));
                     }
                     catch (Exception e) {}
                 }
@@ -80,26 +87,42 @@ public abstract class GameScanner {
         for (String rel : SCAN_DIRS) scanDir(new File(root, ".wine/drive_c/" + rel), 0, all);
 
         HashSet<String> existing = existingDosPaths(container);
-        HashSet<String> seen = new HashSet<>();
+        HashSet<String> seenPaths = new HashSet<>();
+        HashSet<String> seenNames = new HashSet<>();
         ArrayList<Found> missing = new ArrayList<>();
         for (Found found : all) {
-            String key = found.exe.getPath().toLowerCase(Locale.ENGLISH);
-            if (!seen.add(key)) continue;
-            String dosPath = WineUtils.unixToDOSPath(found.exe.getPath(), container).toLowerCase(Locale.ENGLISH);
+            String pathKey = found.exe.getPath().toLowerCase(Locale.ENGLISH);
+            if (!seenPaths.add(pathKey)) continue;
+            String nameKey = found.name.toLowerCase(Locale.ENGLISH);
+            if (!seenNames.add(nameKey)) continue; // evita duplicados visuales (misma app en Program Files y (x86))
+
+            String dosPath = WineUtils.unixToDOSPath(found.exe.getPath(), container).toLowerCase(Locale.ENGLISH).replace('\\', '/');
             if (!existing.contains(dosPath)) missing.add(found);
         }
         return missing;
     }
 
-    /** Crea el acceso directo en el Escritorio, con el mismo formato .desktop que usa Winlator. */
+    /**
+     * Crea el acceso directo en el Escritorio. El nombre del archivo ES el nombre que se ve en
+     * Accesos (Shortcut no admite un campo "Name=" aparte), así que debe quedar limpio, sin sufijos.
+     * El Exec= usa barras normales en vez de contrabarras: es justo lo que la clase Shortcut espera
+     * tras quitarle el escape (unescapeDOSPath), y Wine acepta las dos igual.
+     */
     public static boolean createShortcut(Container container, Found found) {
-        String dosPath = WineUtils.unixToDOSPath(found.exe.getPath(), container);
-        String content = "[Desktop Entry]\n"
-            + "Exec=wine start.exe /unix \"" + found.exe.getPath() + "\"\n";
+        String dosPath = WineUtils.unixToDOSPath(found.exe.getPath(), container).replace('\\', '/');
+        String content = "[Desktop Entry]\nExec=wine start.exe " + dosPath + "\n";
+
         File desktopDir = new File(container.getUserDir(), "Desktop");
         desktopDir.mkdirs();
-        String safeName = found.name.replaceAll("[\\/:*?\"<>|]", "_");
-        File file = new File(desktopDir, safeName + "-" + UUID.randomUUID().toString().substring(0, 6) + ".desktop");
+        String safeName = found.name.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
+        if (safeName.isEmpty()) safeName = "programa";
+
+        File file = new File(desktopDir, safeName + ".desktop");
+        int n = 2;
+        while (file.exists()) {
+            file = new File(desktopDir, safeName + " (" + n + ").desktop");
+            n++;
+        }
         return FileUtils.writeString(file, content);
     }
 }
