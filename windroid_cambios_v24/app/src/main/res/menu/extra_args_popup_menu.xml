@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="-force-gfx-direct" />
+    <item android:title="-force-d3d11-singlethreaded" />
+    <item android:title="-force-dx9" />
+    <item android:title="-force-d3d9" />
+    <item android:title="-force-d3d11" />
+    <item android:title="-force-vulkan" />
+    <item android:title="-force-glcore" />
+    <item android:title="-popupwindow" />
+    <item android:title="-window-mode exclusive" />
+    <item android:title="/d3d9" />
+    <item android:title="-dx11" />
+    <item android:title="-sm4" />
+    <item android:title="-novid" />
+    <item android:title="-windowed" />
+    <item android:title="-noborder" />
+    <item android:title="-nojoy" />
+    <item android:title="-screen-width 1280" />
+    <item android:title="-screen-height 720" />
+    <item android:title="-screen-fullscreen 0" />
+    <item android:title="-force-feature-level-10-0" />
+    <item android:title="-nolog" />
+    <item android:title="-ResX=1280" />
+    <item android:title="-ResY=720" />
+    <item android:title="-onethread" />
+    <item android:title="-high" />
+    <item android:title="-heapsize 1048576" />
+    <item android:title="+fps_max 0" />
+    <item android:title="+mat_queue_mode 2" />
+</menu>
