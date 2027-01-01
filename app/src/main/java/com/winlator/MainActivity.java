@@ -54,6 +54,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         AppUtils.setActivityTheme(this);
         UiMode.applyTheme(this);
         super.onCreate(savedInstanceState);
+        SoundFx.init(this);
         setContentView(R.layout.main_activity);
 
         drawerLayout = findViewById(R.id.DrawerLayout);
@@ -61,7 +62,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         navigationView.setNavigationItemSelectedListener(this);
         drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
         bottomNav = findViewById(R.id.BottomNav);
-        bottomNav.setOnNavigationItemSelectedListener(this::onNavigationItemSelected);
+        bottomNav.setOnNavigationItemSelectedListener((item) -> { SoundFx.tap(); return onNavigationItemSelected(item); });
 
         setSupportActionBar(findViewById(R.id.Toolbar));
         ActionBar actionBar = getSupportActionBar();
@@ -154,6 +155,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     @Override
     public void onBackPressed() {
+        SoundFx.back();
         if (getIntent().hasExtra("edit_container_id")) {
             finish();
             return;

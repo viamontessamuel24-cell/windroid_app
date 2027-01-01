@@ -78,6 +78,7 @@ public class WindroidTaskbar extends FrameLayout implements WindowManager.OnWind
         button.setPadding(dp(6), dp(6), dp(6), dp(6));
         button.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
         button.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             keepVisible();
             listener.onClick(v);
         });
@@ -85,7 +86,7 @@ public class WindroidTaskbar extends FrameLayout implements WindowManager.OnWind
     }
 
     private void init(Context context) {
-        setBackgroundResource(R.drawable.windroid_taskbar_bg);
+        setBackgroundResource(R.drawable.galactic_bar);
         setClickable(true);
 
         LinearLayout row = new LinearLayout(context);
@@ -101,6 +102,7 @@ public class WindroidTaskbar extends FrameLayout implements WindowManager.OnWind
         startButton.setScaleType(ImageView.ScaleType.FIT_CENTER);
         startButton.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
         startButton.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             if (activity != null) activity.toggleStartMenu();
         });
         LinearLayout.LayoutParams startParams = new LinearLayout.LayoutParams(dp(42), dp(28));
@@ -138,6 +140,7 @@ public class WindroidTaskbar extends FrameLayout implements WindowManager.OnWind
         View showDesktop = new View(context);
         showDesktop.setBackgroundColor(0x33FFFFFF);
         showDesktop.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             keepVisible();
             if (activity != null) activity.getWinHandler().showDesktop();
         });
@@ -310,6 +313,7 @@ public class WindroidTaskbar extends FrameLayout implements WindowManager.OnWind
             item.setPadding(dp(active ? 10 : 8), 0, dp(active ? 10 : 8), 0);
             item.setBackgroundResource(active ? R.drawable.windroid_taskbar_item_active : R.drawable.windroid_taskbar_item_bg);
             item.setOnClickListener((v) -> {
+                com.winlator.SoundFx.tap();
                 keepVisible();
                 activity.getWinHandler().bringToFront(window.getClassName(), window.getHandle());
             });

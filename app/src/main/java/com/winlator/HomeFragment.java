@@ -27,21 +27,22 @@ public class HomeFragment extends Fragment {
         final MainActivity activity = (MainActivity)getActivity();
         View view = inflater.inflate(R.layout.home_fragment, container, false);
 
-        view.findViewById(R.id.CardCreate).setOnClickListener((v) -> activity.showFragment(new ContainerDetailFragment()));
-        view.findViewById(R.id.CardContainers).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_containers));
-        view.findViewById(R.id.CardShortcuts).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_shortcuts));
-        view.findViewById(R.id.CardControls).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_input_controls));
-        view.findViewById(R.id.CardSettings).setOnClickListener((v) -> activity.selectTab(R.id.menu_item_settings));
-        view.findViewById(R.id.CardDrivers).setOnClickListener((v) -> activity.showFragment(new DriversFragment()));
-        view.findViewById(R.id.CardAppearance).setOnClickListener((v) -> showAppearanceDialog(activity));
-        view.findViewById(R.id.CardScan).setOnClickListener((v) -> activity.showFragment(new GameScannerFragment()));
-        view.findViewById(R.id.CardMusic).setOnClickListener((v) -> showMusicDialog(activity));
+        view.findViewById(R.id.CardCreate).setOnClickListener((v) -> { SoundFx.tap(); activity.showFragment(new ContainerDetailFragment()); });
+        view.findViewById(R.id.CardContainers).setOnClickListener((v) -> { SoundFx.tap(); activity.selectTab(R.id.menu_item_containers); });
+        view.findViewById(R.id.CardShortcuts).setOnClickListener((v) -> { SoundFx.tap(); activity.selectTab(R.id.menu_item_shortcuts); });
+        view.findViewById(R.id.CardControls).setOnClickListener((v) -> { SoundFx.tap(); activity.selectTab(R.id.menu_item_input_controls); });
+        view.findViewById(R.id.CardSettings).setOnClickListener((v) -> { SoundFx.tap(); activity.selectTab(R.id.menu_item_settings); });
+        view.findViewById(R.id.CardDrivers).setOnClickListener((v) -> { SoundFx.tap(); activity.showFragment(new DriversFragment()); });
+        view.findViewById(R.id.CardAppearance).setOnClickListener((v) -> { SoundFx.tap(); showAppearanceDialog(activity); });
+        view.findViewById(R.id.CardScan).setOnClickListener((v) -> { SoundFx.tap(); activity.showFragment(new GameScannerFragment()); });
+        view.findViewById(R.id.CardMusic).setOnClickListener((v) -> { SoundFx.tap(); showMusicDialog(activity); });
         final android.widget.ImageView musicToggle = view.findViewById(R.id.IVMusicToggle);
         final com.winlator.widget.WaveView musicWave = view.findViewById(R.id.MusicWave);
         musicToggle.setImageAlpha(MusicPlayer.isEnabled(activity) ? 255 : 90);
         musicWave.setContinuous(MusicPlayer.isEnabled(activity));
         musicToggle.setOnClickListener((v) -> {
             boolean on = !MusicPlayer.isEnabled(activity);
+            if (on) SoundFx.toggleOn(); else SoundFx.toggleOff();
             MusicPlayer.setEnabled(activity, on);
             if (on) MusicPlayer.start(activity); else MusicPlayer.stop();
             musicToggle.setImageAlpha(on ? 255 : 90);
@@ -52,6 +53,7 @@ public class HomeFragment extends Fragment {
         if (com.winlator.core.RootBoost.isRooted()) {
             rootCard.setOnClickListener((v) -> {
                 boolean on = !com.winlator.core.RootBoost.isEnabled(activity);
+                if (on) SoundFx.toggleOn(); else SoundFx.toggleOff();
                 com.winlator.core.RootBoost.setEnabled(activity, on);
                 ((TextView)view.findViewById(R.id.CardRootSub)).setText(on ? "ON" : "OFF");
             });
@@ -62,7 +64,7 @@ public class HomeFragment extends Fragment {
             rootCard.setOnClickListener((v) -> showMagiskGuide(activity));
         }
         ((TextView)view.findViewById(R.id.CardMusicSub)).setText(MusicPlayer.isEnabled(activity) ? MusicPlayer.name(activity, MusicPlayer.getTrack()) : "OFF");
-        view.findViewById(R.id.TVAbout).setOnClickListener((v) -> (new AboutDialog(activity)).show());
+        view.findViewById(R.id.TVAbout).setOnClickListener((v) -> { SoundFx.tap(); (new AboutDialog(activity)).show(); });
 
         int containersCount = 0;
         try {

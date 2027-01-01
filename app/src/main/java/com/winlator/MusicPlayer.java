@@ -7,14 +7,19 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
-/** Música de fondo: pistas integradas y la del usuario. Suena en el inicio y se apaga al entrar a un contenedor. */
+import java.util.Random;
+
+/** Música de fondo: las pistas de Windroid y la del usuario. Suena en el Inicio y se apaga al entrar a un contenedor. */
 public abstract class MusicPlayer {
     private static final int START_MS = 15000, FADE_MS = 2500;
-    private static final int[] RES = {R.raw.windroid_trap, R.raw.windroid_pulse, R.raw.windroid_piano, R.raw.windroid_orbit, R.raw.windroid_lofi};
-    private static final String[] NAMES = {"Trap", "Pulse", "Piano", "Órbita", "Lofi"};
+    private static final int[] RES = {
+        R.raw.windroid_lobby1, R.raw.windroid_lobby2, R.raw.windroid_lobby3,
+        R.raw.windroid_lobby4, R.raw.windroid_lobby5, R.raw.windroid_lobby6
+    };
+    private static final String[] NAMES = {"Lobby 1", "Lobby 2", "Lobby 3", "Lobby 4", "Lobby 5", "Lobby 6"};
     private static final String PREFS = "windroid_music";
     private static MediaPlayer player;
-    private static int track = 0;
+    private static int track = -1;
     private static final Handler handler = new Handler(Looper.getMainLooper());
 
     public static String getCustomUri(Context context) {
@@ -60,6 +65,9 @@ public abstract class MusicPlayer {
 
     public static void start(Context context) {
         if (player != null || !isEnabled(context) || !UiMode.animationsEnabled(context)) return;
+        // La primera vez que suena en esta sesión, elige una pista al azar (nunca siempre la misma al abrir la app).
+        if (track < 0) track = new Random().nextInt(count(context));
+
         Context app = context.getApplicationContext();
         try {
             player = MediaPlayer.create(app, uriFor(app, track));
@@ -69,6 +77,10 @@ public abstract class MusicPlayer {
         }
         if (player == null) return;
         player.setLooping(false);
+        player.setVolume(0f, 0f);
+        if (player.getDuration() > START_MS + 5000) player.seekTo(START_MS);
+        player.start();
+        ramp(player, 0f, 0.6f, FADE_MS, null);
         final Context appContext = app;
         player.setOnCompletionListener((mp) -> {
             if (player != mp) return;
@@ -77,10 +89,6 @@ public abstract class MusicPlayer {
             track = (track + 1) % count(appContext);
             start(appContext);
         });
-        player.setVolume(0f, 0f);
-        if (player.getDuration() > START_MS + 5000) player.seekTo(START_MS);
-        player.start();
-        ramp(player, 0f, 0.6f, FADE_MS, null);
     }
 
     /** Apaga con fade out. */

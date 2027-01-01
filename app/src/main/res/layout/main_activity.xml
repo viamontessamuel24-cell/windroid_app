@@ -33,12 +33,11 @@
             android:id="@+id/BottomNav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorSecondarySurface"
             app:elevation="0dp"
             app:labelVisibilityMode="selected"
             app:itemIconTint="@color/windroid_nav_item"
             app:itemTextColor="@color/windroid_nav_item"
-            app:menu="@menu/windroid_bottom_menu" />
+            app:menu="@menu/windroid_bottom_menu" android:background="@drawable/galactic_bar" />
     </LinearLayout>
 
     <com.google.android.material.navigation.NavigationView

@@ -7,14 +7,14 @@
         <ImageView android:layout_width="wrap_content" android:layout_height="44dp" android:adjustViewBounds="true"
             android:scaleType="fitStart" android:src="@drawable/windroid_wordmark" />
         <ImageView android:id="@+id/IVMusicToggle" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginBottom="12dp"
-            android:padding="9dp" android:src="@drawable/windroid_music" android:background="@drawable/windroid_tile_pink"
+            android:padding="9dp" android:src="@drawable/windroid_music" android:background="@drawable/galactic_tile_pink"
             android:clickable="true" android:focusable="true" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginBottom="22dp"
             android:text="@string/windows_on_android" android:textSize="13sp" android:textColor="?attr/colorSecondaryText" />
 
         <LinearLayout android:id="@+id/CardCreate" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:padding="22dp" android:clickable="true" android:focusable="true"
-            android:background="@drawable/windroid_card_accent" android:foreground="?attr/selectableItemBackground">
+            android:background="@drawable/galactic_card_accent" android:foreground="?attr/selectableItemBackground">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/create_container_title"
                 android:textAllCaps="true" android:fontFamily="@font/anton" android:textSize="26sp" android:textColor="#FFFFFFFF" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
@@ -24,7 +24,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
         <LinearLayout android:id="@+id/CardContainers" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:minHeight="108dp" android:orientation="vertical" android:padding="16dp" android:clickable="true" android:focusable="true"
-            android:background="@drawable/windroid_tile_cyan" android:foreground="?attr/selectableItemBackground">
+            android:background="@drawable/galactic_tile_cyan" android:foreground="?attr/selectableItemBackground">
             <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/icon_container" android:tint="#22D3EE" />
             <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
             <TextView android:id="@+id/TVContainersCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -35,7 +35,7 @@
             <Space android:layout_width="12dp" android:layout_height="match_parent" />
         <LinearLayout android:id="@+id/CardShortcuts" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:minHeight="108dp" android:orientation="vertical" android:padding="16dp" android:clickable="true" android:focusable="true"
-            android:background="@drawable/windroid_tile_pink" android:foreground="?attr/selectableItemBackground">
+            android:background="@drawable/galactic_tile_pink" android:foreground="?attr/selectableItemBackground">
             <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/icon_shortcut" android:tint="#F472B6" />
             <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/shortcuts"
@@ -45,7 +45,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
         <LinearLayout android:id="@+id/CardControls" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:minHeight="108dp" android:orientation="vertical" android:padding="16dp" android:clickable="true" android:focusable="true"
-            android:background="@drawable/windroid_tile_amber" android:foreground="?attr/selectableItemBackground">
+            android:background="@drawable/galactic_tile_amber" android:foreground="?attr/selectableItemBackground">
             <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/icon_input_controls" android:tint="#FBBF24" />
             <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/input_controls"
@@ -54,7 +54,7 @@
             <Space android:layout_width="12dp" android:layout_height="match_parent" />
         <LinearLayout android:id="@+id/CardSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:minHeight="108dp" android:orientation="vertical" android:padding="16dp" android:clickable="true" android:focusable="true"
-            android:background="@drawable/windroid_tile_green" android:foreground="?attr/selectableItemBackground">
+            android:background="@drawable/galactic_tile_green" android:foreground="?attr/selectableItemBackground">
             <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/icon_settings" android:tint="#4ADE80" />
             <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings"
@@ -65,7 +65,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
             <LinearLayout android:id="@+id/CardDrivers" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
-                android:background="@drawable/windroid_tile_green" android:foreground="?attr/selectableItemBackground">
+                android:background="@drawable/galactic_tile_green" android:foreground="?attr/selectableItemBackground">
                 <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_settings" android:tint="#FFFFFF" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/card_drivers"
                     android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
@@ -73,7 +73,7 @@
             <Space android:layout_width="12dp" android:layout_height="match_parent" />
             <LinearLayout android:id="@+id/CardAppearance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
-                android:background="@drawable/windroid_tile_cyan" android:foreground="?attr/selectableItemBackground">
+                android:background="@drawable/galactic_tile_cyan" android:foreground="?attr/selectableItemBackground">
                 <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_settings" android:tint="#FFFFFF" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/card_appearance"
                     android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
@@ -82,7 +82,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
             <LinearLayout android:id="@+id/CardMusic" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
-                android:background="@drawable/windroid_tile_pink" android:foreground="?attr/selectableItemBackground">
+                android:background="@drawable/galactic_tile_pink" android:foreground="?attr/selectableItemBackground">
                 <TextView android:id="@+id/CardMusicSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/card_music"
                     android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
@@ -91,14 +91,14 @@
             <Space android:layout_width="12dp" android:layout_height="match_parent" />
             <LinearLayout android:id="@+id/CardRoot" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:minHeight="72dp" android:orientation="vertical" android:padding="14dp" android:clickable="true" android:focusable="true"
-                android:background="@drawable/windroid_tile_amber" android:foreground="?attr/selectableItemBackground">
+                android:background="@drawable/galactic_tile_amber" android:foreground="?attr/selectableItemBackground">
                 <TextView android:id="@+id/CardRootSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/root_mode"
                     android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
-            android:orientation="vertical" android:background="@drawable/windroid_panel_bg">
+            android:orientation="vertical" android:background="@drawable/galactic_panel">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
                 <ImageView android:id="@+id/IVChipLogo" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="12dp" android:scaleType="fitCenter" />
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
@@ -112,7 +112,7 @@
         <LinearLayout android:id="@+id/CardScan" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
             android:minHeight="56dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp"
             android:clickable="true" android:focusable="true"
-            android:background="@drawable/windroid_tile_cyan" android:foreground="?attr/selectableItemBackground">
+            android:background="@drawable/galactic_tile_cyan" android:foreground="?attr/selectableItemBackground">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/scan_games_title"
                 android:fontFamily="@font/anton" android:textSize="15sp" android:textColor="#FFFFFFFF" />
         </LinearLayout>

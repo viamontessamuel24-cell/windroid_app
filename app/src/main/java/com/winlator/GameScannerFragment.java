@@ -84,6 +84,7 @@ public class GameScannerFragment extends Fragment {
         add.setTextColor(0xFFFFFFFF);
         add.setBackgroundColor(0xFFA855F7);
         add.setOnClickListener((v) -> {
+            SoundFx.tap();
             int created = 0;
             for (int i = 0; i < results.size(); i++) {
                 if (checks.get(i).isChecked() && GameScanner.createShortcut(activeContainer, results.get(i))) created++;

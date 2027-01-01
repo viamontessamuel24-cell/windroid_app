@@ -52,7 +52,7 @@ public class WindroidStartMenu extends FrameLayout {
 
         panel = new LinearLayout(context);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setBackgroundResource(R.drawable.windroid_start_bg);
+        panel.setBackgroundResource(R.drawable.galactic_panel);
         panel.setClickable(true);
         panel.setPadding(dp(10), dp(8), dp(10), dp(8));
         addView(panel, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
@@ -92,6 +92,7 @@ public class WindroidStartMenu extends FrameLayout {
         cell.addView(label, labelParams);
 
         cell.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             close();
             activity.onNavigationItemSelected(item);
         });
@@ -121,6 +122,7 @@ public class WindroidStartMenu extends FrameLayout {
         text.setMaxWidth(dp(60));
         cell.addView(text, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         cell.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             close();
             action.run();
         });
@@ -154,6 +156,7 @@ public class WindroidStartMenu extends FrameLayout {
         cell.addView(text, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
         cell.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             close();
             activity.getWinHandler().exec(command);
         });
@@ -236,6 +239,7 @@ public class WindroidStartMenu extends FrameLayout {
         nameParams.leftMargin = dp(8);
         profile.addView(name, nameParams);
         profile.setOnClickListener((v) -> {
+            com.winlator.SoundFx.tap();
             close();
             activity.openContainerSettings();
         });
@@ -249,6 +253,7 @@ public class WindroidStartMenu extends FrameLayout {
             power.setPadding(dp(8), dp(8), dp(8), dp(8));
             power.setBackgroundResource(R.drawable.windroid_taskbar_item_bg);
             power.setOnClickListener((v) -> {
+                com.winlator.SoundFx.tap();
                 close();
                 activity.onNavigationItemSelected(finalExitItem);
             });

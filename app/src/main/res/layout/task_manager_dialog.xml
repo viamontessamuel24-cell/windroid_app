@@ -8,7 +8,7 @@
         android:layout_width="430dp"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="@drawable/bordered_panel">
+        android:background="@drawable/galactic_panel">
 
         <LinearLayout
             android:id="@+id/LLTableHead"

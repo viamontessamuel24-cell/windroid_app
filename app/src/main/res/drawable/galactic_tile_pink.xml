@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/windroid_tile_pink" />
+    <item android:width="12dp" android:height="12dp" android:gravity="top|left" android:drawable="@drawable/galactic_corner_tl" />
+    <item android:width="12dp" android:height="12dp" android:gravity="top|right" android:drawable="@drawable/galactic_corner_tr" />
+    <item android:width="12dp" android:height="12dp" android:gravity="bottom|left" android:drawable="@drawable/galactic_corner_bl" />
+    <item android:width="12dp" android:height="12dp" android:gravity="bottom|right" android:drawable="@drawable/galactic_corner_br" />
+</layer-list>

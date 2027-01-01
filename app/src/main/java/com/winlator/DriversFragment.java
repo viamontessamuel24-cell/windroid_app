@@ -90,6 +90,7 @@ public class DriversFragment extends Fragment {
         Button update = styledButton(activity, R.string.update_components, 0xFFA855F7);
         update.setEnabled(mainContainer != null);
         update.setOnClickListener((v) -> {
+            SoundFx.tap();
             if (mainContainer != null) activity.showFragment(new ContainerDetailFragment(mainContainer.id));
         });
         root.addView(update, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -130,7 +131,7 @@ public class DriversFragment extends Fragment {
 
             final File target = new File(redistDir(activity), item[2]);
             final Button button = styledButton(activity, target.exists() ? R.string.installed : R.string.download, 0xFF22D3EE);
-            button.setOnClickListener((v) -> download(activity, item[1], target, button));
+            button.setOnClickListener((v) -> { SoundFx.tap(); download(activity, item[1], target, button); });
             row.addView(button, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -165,6 +166,7 @@ public class DriversFragment extends Fragment {
                     row.addView(name, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
                     Button run = styledButton(activity, R.string.installers_run, 0xFFFBBF24);
                     run.setOnClickListener((v) -> {
+                        SoundFx.tap();
                         android.content.Intent intent = new android.content.Intent(activity, XServerDisplayActivity.class);
                         intent.setAction(android.content.Intent.ACTION_VIEW);
                         intent.putExtra("container_id", firstContainer.id);
